@@ -68,7 +68,7 @@ export default function Home() {
       {/* Trust Badges */}
       <section className="bg-white border-b border-border">
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 lg:px-8 py-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {trustBadges.map((badge) => (
               <div key={badge.id} className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-brand-soft flex items-center justify-center flex-shrink-0">
