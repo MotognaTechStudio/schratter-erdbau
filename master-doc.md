@@ -29,8 +29,8 @@ La acción principal es siempre **llamar**. La segunda es escribir un correo.
 
 | Pieza | Uso |
 |---|---|
-| Palabra SCHRATTER en rojo + «ERDBAU GmbH» | Logotipo principal: cabecera, documentos |
-| Rombo con flecha (Transport) | Favicon y avatar |
+| Rombo + palabra SCHRATTER en rojo + «ERDBAU GmbH» | Logotipo principal: cabecera, documentos. El rombo va a la izquierda |
+| Rombo con flecha (Transport), solo | Favicon y avatar |
 | Círculo EB (Erdbau) | Solo junto al rombo, en el rótulo completo |
 | Barra roja «Ihr Partner am Bau» | Cierre de página, firma de correo, rótulos |
 
@@ -42,7 +42,7 @@ Reglas:
 - Ancho mínimo de la palabra: 120 px en pantalla, 30 mm en impresión.
 - Sin sombras, contornos añadidos ni cambios de color.
 
-**Pendiente:** en el repositorio solo hay PNG de 349 × 57 px y 100 × 100 px. Hace falta el vector original (preguntar a quien rotula los camiones) o redibujarlo. Hasta entonces, no mostrar la palabra a más de 175 px de ancho.
+**Pendiente:** en el repositorio solo hay PNG de 349 × 57 px y 100 × 100 px. Hace falta el vector original (preguntar a quien rotula los camiones) o redibujarlo. Hasta entonces, no mostrar la palabra a más de 175 px de ancho ni el rombo a más de 62 px.
 
 ## 3. Color
 

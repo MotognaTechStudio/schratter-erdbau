@@ -178,11 +178,22 @@
   }
   .marke {
     display: grid;
-    gap: 0.25rem;
+    grid-template-columns: auto auto;
+    align-content: center;
+    gap: 0.25rem 0;
     margin-right: auto;
   }
-  .marke img {
-    width: 148px;
+  /* El PNG trae un 12 % de margen transparente; el margen negativo lo compensa. */
+  .marke-icon {
+    grid-row: span 2;
+    align-self: center;
+    width: 54px;
+    height: 54px;
+    margin: -6px 0 -6px -6px;
+  }
+  .marke-wort {
+    align-self: end;
+    width: 140px;
     height: auto;
   }
   .marke span {
@@ -545,7 +556,12 @@
     .kopfzeile {
       min-height: 5rem;
     }
-    .marke img {
+    .marke-icon {
+      width: 62px;
+      height: 62px;
+      margin-left: -7px;
+    }
+    .marke-wort {
       width: 168px;
     }
     .kopf .btn {

@@ -26,6 +26,16 @@ export default function Header() {
       <div className="kopfzeile rahmen">
         <Link href="/" className="marke" onClick={() => setIsMenuOpen(false)}>
           <Image
+            className="marke-icon"
+            src="/images/logo-icon/Schratter-icon.png"
+            alt=""
+            width={100}
+            height={100}
+            unoptimized
+            priority
+          />
+          <Image
+            className="marke-wort"
             src="/images/logo-icon/Schratter-logo-text.png"
             alt="Schratter"
             width={349}
