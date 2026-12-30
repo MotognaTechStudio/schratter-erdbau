@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Brandbook Schratter Erdbau</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:400 var(--t-body)/1.55 var(--font);color:var(--anthrazit);background:var(--lack)}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+h1,h2,.breit{font-stretch:var(--breit);font-weight:800;letter-spacing:-.015em;line-height:1.05;text-wrap:balance}
+h1{font-size:var(--t-display)}h2{font-size:var(--t-h2)}h3{font-size:var(--t-h3);line-height:1.25}
+a{color:var(--rot);font-weight:700;text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--anthrazit);outline-offset:3px}
+.w{max-width:calc(var(--max) + 2*var(--rand));margin-inline:auto;padding-inline:var(--rand)}
+section{padding-block:var(--abschnitt)}
+.beton{background:var(--beton)}
+.intro{max-width:62ch;margin:1.25rem 0 2.5rem}
+.klein,figcaption{font-size:var(--t-small);color:var(--asphalt)}figcaption{margin-top:.65rem}
+.kopf{padding-block:1.25rem;display:flex;gap:1rem;align-items:center;justify-content:space-between}
+.held{width:100%;height:clamp(16rem,52vh,36rem);object-fit:cover}
+.balken{background:var(--rot);color:var(--lack);padding-block:clamp(1.75rem,3.4vw,3.25rem)}
+.balken p{margin-top:1rem;font-size:var(--t-lead);max-width:58ch}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem clamp(2rem,4vw,4rem);align-items:start}
+.schild{background:var(--lack);padding:2rem;border:1px solid var(--linie);min-height:11rem;display:grid;place-items:center}
+.schild.d{background:var(--anthrazit);border:0}.platte{background:var(--lack);padding:.8rem 1.1rem;border-radius:var(--radius)}
+.farben{display:grid;grid-template-columns:5fr 4fr 3fr 3fr 2fr;min-height:19rem}
+.farben div{padding:1.1rem;display:flex;flex-direction:column;justify-content:flex-end;font-size:var(--t-small);line-height:1.4}
+.farben b{font-size:1.0625rem}
+.probe>div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.5rem 2rem;align-items:baseline;padding:1.4rem 0;border-top:1px solid var(--linie)}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-flex;align-items:center;min-height:3rem;padding:.7rem 1.25rem;border-radius:var(--radius);font:700 var(--t-body)/1.2 var(--font);background:var(--rot);color:var(--lack);text-decoration:none}
+.btn.l{background:none;color:var(--anthrazit);box-shadow:inset 0 0 0 1.5px}.btn.weiss{background:var(--lack);color:var(--anthrazit)}
+.rot{background:var(--rot);padding:1.5rem;margin-top:1.25rem}
+.foto img{width:100%;height:clamp(14rem,26vw,22rem);object-fit:cover;border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:.9rem 1.5rem .9rem 0;border-top:1px solid var(--linie);width:50%}
+th{border:0}td:first-child{color:var(--asphalt)}td:last-child{font-weight:700}
+.rahmen{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:2rem;align-items:start}
+iframe{border:1px solid var(--linie);background:#fff;width:100%;height:760px;display:block}
+.gross{height:760px;overflow:hidden}.gross iframe{width:1360px;transform-origin:0 0}
+.schluss{background:var(--rot);color:var(--lack);text-align:right;font:italic 700 var(--t-h3)/1.5 var(--font);padding-block:.8rem}
+@media(max-width:60rem){.rahmen{grid-template-columns:minmax(0,1fr)}.rahmen figure:first-child{display:none}}
+@media(max-width:48rem){.zwei{grid-template-columns:minmax(0,1fr)}.farben{grid-template-columns:minmax(0,1fr)}.farben div{min-height:6.5rem}.probe>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="w kopf"><img src="../../public/images/logo-icon/Schratter-logo-text.png" width="168" alt="Schratter"><span class="klein">Brandbook, versión 2</span></header>
+<main>
+<img class="held" style="object-position:50% 45%" src="../../public/images/Schratter-images/schotter-lieferung.jpg" alt="Tres camiones blancos con el rótulo Schratter">
+<div class="balken"><div class="w"><h1>La web se ve como los camiones</h1><p>Cabina blanca, nombre en rojo, plástico antracita y una barra roja con el lema. La marca ya existe y se reconoce en la carretera. Este sistema la lleva a la pantalla.</p></div></div>
+
+<section><div class="w"><h2>Antes y después</h2><p class="intro">La web actual tapa los camiones con un velo negro, escribe el nombre con otra letra y muestra los títulos a 16 px por un fallo de configuración.</p>
+<div class="zwei"><figure><img src="ist-startseite.jpg" alt="Portada actual, muy oscura"><figcaption>Portada actual</figcaption></figure><figure><img src="neu-startseite.jpg" alt="Portada propuesta con foto clara y barra roja"><figcaption>Propuesta</figcaption></figure></div></div></section>
+
+<section class="beton"><div class="w"><h2>Logotipo</h2><p class="intro">La palabra roja es el logotipo principal. Sobre fondo oscuro, rojo o foto va en una placa blanca, igual que en el lateral del Tieflader.</p>
+<div class="zwei"><figure><div class="schild"><img src="firmenschild-original.png" width="420" alt="Rótulo original completo de Schratter"></div><figcaption>Rótulo original: de aquí salen la barra roja y el lema en cursiva</figcaption></figure>
+<figure><div class="schild d"><span class="platte"><img src="../../public/images/logo-icon/Schratter-logo-text.png" width="175" alt="Schratter en placa blanca"></span></div><figcaption>Sobre oscuro, siempre en placa blanca</figcaption></figure></div>
+<p class="intro" style="margin-bottom:0"><b>Falta el archivo vectorial.</b> Solo hay PNG de 349 × 57 px, que no sirven en grande ni para imprimir.</p></div></section>
+
+<section style="padding-bottom:0"><div class="w"><h2>Color</h2><p class="intro">El rojo es superficie o acción: la barra, los botones y los enlaces. No hay rosas, degradados ni sombras.</p></div>
+<div class="farben">
+<div style="background:var(--lack);border-top:1px solid var(--linie)"><b>Lack</b>#FFFFFF<br>Fondo principal</div>
+<div style="background:var(--rot);color:#fff"><b>Schratter-Rot</b>#B8161A<br>Hover: #8C0F13</div>
+<div style="background:var(--anthrazit);color:#fff"><b>Anthrazit</b>#2A2D30<br>Texto y pie</div>
+<div style="background:var(--beton)"><b>Beton</b>#E8E9E7<br>Fondo alternativo</div>
+<div style="background:var(--asphalt);color:#fff"><b>Asphalt</b>#575C60<br>Texto secundario</div>
+</div></section>
+
+<section><div class="w"><h2>Tipografía</h2><p class="intro">Una sola familia, Archivo. Ensanchada y en negrita se acerca a las letras del logotipo; en ancho normal se lee con comodidad.</p>
+<div class="probe">
+<div><span class="klein">Display, 34 a 64 px</span><span class="breit" style="font-size:var(--t-display)">Transport und Erdbau</span></div>
+<div><span class="klein">H2, 28 a 42 px</span><span class="breit" style="font-size:var(--t-h2)">Von unseren Baustellen</span></div>
+<div><span class="klein">H3, 20 a 24 px</span><b style="font-size:var(--t-h3)">Kelleraushub</b></div>
+<div><span class="klein">Texto, 17 px</span><span style="max-width:62ch">Wir führen Maschinen und Material, heben Keller aus und legen Außenanlagen an. In der Obersteiermark, seit 1983.</span></div>
+<div><span class="klein">Datos técnicos</span><span class="breit" style="font-size:var(--t-h2)">1,8 t bis 23 t</span></div>
+</div></div></section>
+
+<section class="beton"><div class="w zwei"><div><h2>Botones</h2><p class="intro">El texto dice lo que ocurre al pulsar. Sin iconos ni flechas, 48 px de alto y radio de 2 px.</p></div>
+<div><div class="btns"><span class="btn">Jetzt anrufen</span><span class="btn l">Anfrage per E-Mail</span></div><div class="rot btns"><span class="btn weiss">Jetzt anrufen</span><span class="btn l" style="color:#fff">Anfrage per E-Mail</span></div></div></div></section>
+
+<section><div class="w"><h2>Fotografía</h2><p class="intro">Las fotos reales se muestran limpias, sin velos ni texto encima. Cada una enseña el trabajo que nombra.</p>
+<div class="zwei foto"><figure><img src="../../public/images/Schratter-images/Baustelle17.jpeg" alt="Obra con varias máquinas y montañas"><figcaption><b>Sí:</b> se entiende el trabajo, con máquinas y paisaje</figcaption></figure><figure><img src="../../public/images/Schratter-images/kipper-transport.jpg" alt="Foto girada de dos camiones"><figcaption><b>No:</b> está girada y hoy ilustra un servicio en portada</figcaption></figure></div></div></section>
+
+<section class="beton"><div class="w"><h2>Voz</h2><p class="intro">Alemán de Austria, frases cortas. Qué se hace, con qué y dónde.</p>
+<table><tr><th>En lugar de</th><th>Escribir</th></tr>
+<tr><td>Moderne Maschinen für jeden Einsatz</td><td>Bagger von 1,8 bis 23 t</td></tr>
+<tr><td>Ihr verlässlicher Partner in der Obersteiermark</td><td>In der Obersteiermark, seit 1983</td></tr>
+<tr><td>Zuverlässigkeit ist unser Markenzeichen</td><td>Was ausgemacht ist, das hält</td></tr>
+<tr><td>Karriere bei Schratter Erdbau</td><td>Wir suchen Fahrer/innen</td></tr></table></div></section>
+
+<section><div class="w"><h2>Aplicado: la portada</h2><p class="intro">Se puede recorrer dentro de cada marco o <a href="startseite-entwurf.html">abrir a pantalla completa</a>. Es una muestra; la web real no ha cambiado.</p>
+<div class="rahmen"><figure><div class="gross"><iframe src="startseite-entwurf.html" title="Portada en escritorio"></iframe></div><figcaption>Escritorio</figcaption></figure><figure><iframe src="startseite-entwurf.html" title="Portada en móvil"></iframe><figcaption>Móvil</figcaption></figure></div></div></section>
+</main>
+<div class="schluss"><p class="w">Ihr Partner am Bau</p></div>
+<script>
+const g=document.querySelector('.gross'),f=g.firstElementChild;
+const fit=()=>{const k=g.clientWidth/1360;if(k){f.style.transform=`scale(${k})`;f.style.height=760/k+'px'}};
+fit();addEventListener('resize',fit);
+</script>
+</body>
+</html>

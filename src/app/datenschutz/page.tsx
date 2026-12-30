@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Section from "@/components/Section";
+import PageHeader from "@/components/PageHeader";
 import { company } from "@/content/company";
 
 export const metadata: Metadata = {
@@ -10,28 +10,18 @@ export const metadata: Metadata = {
 export default function DatenschutzPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="bg-bg py-12 lg:py-16">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6 lg:px-8">
-          <h1 className="font-heading text-h1-mobile lg:text-h1 text-white">
-            Datenschutzerklärung
-          </h1>
-        </div>
-      </section>
-
-      {/* Content */}
-      <Section>
-        <div className="max-w-3xl">
-          <div className="space-y-8 text-body text-text">
-            {/* Intro */}
+      <PageHeader title={"Datenschutz\u00ADerklärung"} />
+      <section className="rahmen pb-[var(--abschnitt)]">
+        <div>
+          <div className="rechtstext">
             <div>
-              <h2 className="font-heading text-h3 text-text mb-4">
+              <h2>
                 1. Datenschutz auf einen Blick
               </h2>
-              <h3 className="font-heading text-h4 text-text mb-2">
+              <h3>
                 Allgemeine Hinweise
               </h3>
-              <p className="mb-4">
+              <p>
                 Die folgenden Hinweise geben einen einfachen Überblick darüber,
                 was mit Ihren personenbezogenen Daten passiert, wenn Sie diese
                 Website besuchen. Personenbezogene Daten sind alle Daten, mit
@@ -39,16 +29,15 @@ export default function DatenschutzPage() {
               </p>
             </div>
 
-            {/* Responsible Party */}
             <div>
-              <h2 className="font-heading text-h3 text-text mb-4">
+              <h2>
                 2. Verantwortliche Stelle
               </h2>
-              <p className="mb-4">
+              <p>
                 Die verantwortliche Stelle für die Datenverarbeitung auf dieser
                 Website ist:
               </p>
-              <p className="mb-4">
+              <p>
                 <strong>{company.name}</strong>
                 <br />
                 {company.address.street}
@@ -61,7 +50,7 @@ export default function DatenschutzPage() {
                 Telefon:{" "}
                 <a
                   href={`tel:${company.contact.phone.replace(/\s/g, "")}`}
-                  className="text-brand hover:underline"
+                  className="link"
                 >
                   {company.contact.phone}
                 </a>
@@ -69,32 +58,31 @@ export default function DatenschutzPage() {
                 E-Mail:{" "}
                 <a
                   href={`mailto:${company.contact.email}`}
-                  className="text-brand hover:underline"
+                  className="link"
                 >
                   {company.contact.email}
                 </a>
               </p>
             </div>
 
-            {/* Data Collection */}
             <div>
-              <h2 className="font-heading text-h3 text-text mb-4">
+              <h2>
                 3. Datenerfassung auf dieser Website
               </h2>
 
-              <h3 className="font-heading text-h4 text-text mb-2">
+              <h3>
                 Wer ist verantwortlich für die Datenerfassung?
               </h3>
-              <p className="mb-4">
+              <p>
                 Die Datenverarbeitung auf dieser Website erfolgt durch den
                 Websitebetreiber. Dessen Kontaktdaten können Sie dem Abschnitt
                 „Verantwortliche Stelle" entnehmen.
               </p>
 
-              <h3 className="font-heading text-h4 text-text mb-2">
+              <h3>
                 Wie erfassen wir Ihre Daten?
               </h3>
-              <p className="mb-4">
+              <p>
                 Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese
                 mitteilen. Hierbei kann es sich z.B. um Daten handeln, die Sie
                 uns per E-Mail oder Telefon mitteilen. Andere Daten werden automatisch
@@ -104,19 +92,19 @@ export default function DatenschutzPage() {
                 Seitenaufrufs).
               </p>
 
-              <h3 className="font-heading text-h4 text-text mb-2">
+              <h3>
                 Wofür nutzen wir Ihre Daten?
               </h3>
-              <p className="mb-4">
+              <p>
                 Ein Teil der Daten wird erhoben, um eine fehlerfreie
                 Bereitstellung der Website zu gewährleisten. Andere Daten können
                 zur Analyse Ihres Nutzerverhaltens verwendet werden.
               </p>
 
-              <h3 className="font-heading text-h4 text-text mb-2">
+              <h3>
                 Welche Rechte haben Sie bezüglich Ihrer Daten?
               </h3>
-              <p className="mb-4">
+              <p>
                 Sie haben jederzeit das Recht, unentgeltlich Auskunft über
                 Herkunft, Empfänger und Zweck Ihrer gespeicherten
                 personenbezogenen Daten zu erhalten. Sie haben außerdem ein
@@ -127,12 +115,11 @@ export default function DatenschutzPage() {
               </p>
             </div>
 
-            {/* Hosting */}
             <div>
-              <h2 className="font-heading text-h3 text-text mb-4">
+              <h2>
                 4. Hosting
               </h2>
-              <p className="mb-4">
+              <p>
                 Wir hosten die Inhalte unserer Website bei folgendem Anbieter:
                 Die Server des Hosters befinden sich in der EU. Die Erfassung
                 dieser Daten erfolgt automatisch. Die Rechtsgrundlage für die
@@ -140,12 +127,11 @@ export default function DatenschutzPage() {
               </p>
             </div>
 
-            {/* Storage Duration */}
             <div>
-              <h2 className="font-heading text-h3 text-text mb-4">
+              <h2>
                 5. Wie lange speichern wir Ihre Daten?
               </h2>
-              <p className="mb-4">
+              <p>
                 Sofern innerhalb dieser Datenschutzerklärung keine speziellere
                 Speicherdauer genannt wurde, verbleiben Ihre personenbezogenen
                 Daten bei uns, bis der Zweck für die Datenverarbeitung entfällt.
@@ -156,13 +142,12 @@ export default function DatenschutzPage() {
               </p>
             </div>
 
-            {/* Rights */}
             <div>
-              <h2 className="font-heading text-h3 text-text mb-4">
+              <h2>
                 6. Ihre Rechte
               </h2>
-              <p className="mb-4">Sie haben das Recht:</p>
-              <ul className="list-disc list-inside mb-4 space-y-2">
+              <p>Sie haben das Recht:</p>
+              <ul className="punkte">
                 <li>
                   Auskunft über Ihre bei uns gespeicherten personenbezogenen
                   Daten zu erhalten
@@ -182,35 +167,32 @@ export default function DatenschutzPage() {
               </ul>
             </div>
 
-            {/* Cookies */}
             <div>
-              <h2 className="font-heading text-h3 text-text mb-4">
+              <h2>
                 7. Cookies
               </h2>
-              <p className="mb-4">
+              <p>
                 Unsere Website verwendet keine Cookies zu Tracking- oder
                 Werbezwecken. Es werden lediglich technisch notwendige Cookies
                 verwendet, die für den Betrieb der Website erforderlich sind.
               </p>
             </div>
 
-            {/* Analytics */}
             <div>
-              <h2 className="font-heading text-h3 text-text mb-4">
+              <h2>
                 8. Analyse-Tools
               </h2>
-              <p className="mb-4">
+              <p>
                 Auf dieser Website werden derzeit keine Analyse-Tools oder
                 Tracking-Dienste verwendet.
               </p>
             </div>
 
-            {/* Social Media */}
             <div>
-              <h2 className="font-heading text-h3 text-text mb-4">
+              <h2>
                 9. Social Media
               </h2>
-              <p className="mb-4">
+              <p>
                 Auf unserer Website sind Links zu unseren Social-Media-Profilen
                 vorhanden. Diese Links führen zu externen Websites, für deren
                 Inhalte wir nicht verantwortlich sind. Bitte beachten Sie die
@@ -218,12 +200,11 @@ export default function DatenschutzPage() {
               </p>
             </div>
 
-            {/* Changes */}
             <div>
-              <h2 className="font-heading text-h3 text-text mb-4">
+              <h2>
                 10. Änderungen dieser Datenschutzerklärung
               </h2>
-              <p className="mb-4">
+              <p>
                 Wir behalten uns vor, diese Datenschutzerklärung anzupassen,
                 damit sie stets den aktuellen rechtlichen Anforderungen
                 entspricht oder um Änderungen unserer Leistungen in der
@@ -233,7 +214,7 @@ export default function DatenschutzPage() {
             </div>
           </div>
         </div>
-      </Section>
+      </section>
     </>
   );
 }

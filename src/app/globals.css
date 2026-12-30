@@ -1,95 +1,634 @@
 @import "tailwindcss";
 
+/* Tokens de marca. Valores y reglas: master-doc.md */
 @theme {
-  /* Colors - Base */
-  --color-bg: #0B0F14;
-  --color-surface: #111823;
-  --color-text: #0E1217;
-  --color-muted: #667085;
-  --color-border: #E6E8EC;
-  --color-bg-soft: #F6F7F9;
+  --color-rot: #B8161A;
+  --color-rot-dunkel: #8C0F13;
+  --color-lack: #FFFFFF;
+  --color-beton: #E8E9E7;
+  --color-asphalt: #575C60;
+  --color-anthrazit: #2A2D30;
+  --color-linie: #C9CCCE;
 
-  /* Colors - Brand */
-  --color-brand: #C1121F;
-  --color-brand-dark: #8F0E18;
-  --color-brand-soft: #FCE8EA;
+  --text-display: clamp(2.125rem, 1.2rem + 3.6vw, 4rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.625rem);
+  --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-lead: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
 
-  /* Colors - States */
-  --color-success: #12B76A;
-  --color-warning: #F79009;
-  --color-error: #F04438;
-  --color-focus: #2E90FA;
-
-  /* Colors - Footer */
-  --color-footer-text: #D0D5DD;
-  --color-footer-link: #F2F4F7;
-
-  /* Font families */
-  --font-heading: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-
-  /* Shadows */
-  --shadow-card: 0 10px 30px rgba(16, 24, 40, 0.08);
-  --shadow-card-hover: 0 18px 40px rgba(16, 24, 40, 0.12);
-
-  /* Border radius */
-  --radius-button: 4px;
-  --radius-card: 4px;
-  --radius-image: 4px;
-  --radius-input: 4px;
+  --radius-schratter: 2px;
 }
 
-/* Base styles */
-html {
-  scroll-behavior: smooth;
+:root {
+  --breit: 118%;
+  --rand: clamp(1.25rem, 4vw, 4rem);
+  --abschnitt: clamp(4rem, 8vw, 7.5rem);
+  --max: 82rem;
 }
 
-body {
-  font-family: var(--font-body);
-  color: var(--color-text);
-  background-color: white;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+
+  body {
+    font: 400 var(--text-body) / 1.55 var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+    color: var(--color-anthrazit);
+    background: var(--color-lack);
+  }
+
+  h1,
+  h2 {
+    font-size: var(--text-h2);
+    font-stretch: var(--breit);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-anthrazit);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-rot);
+    color: var(--color-lack);
+  }
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
+@layer components {
+  /* Estructura */
+  .rahmen {
+    width: 100%;
+    max-width: calc(var(--max) + 2 * var(--rand));
+    margin-inline: auto;
+    padding-inline: var(--rand);
+  }
+  .abschnitt {
+    padding-block: var(--abschnitt);
+  }
+  .seitenkopf {
+    padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2rem, 4vw, 3.5rem);
+  }
+  .seitenkopf h1 {
+    font-size: var(--text-display);
+  }
+  .seitenkopf p {
+    margin-top: 1.25rem;
+    max-width: 56ch;
+    font-size: var(--text-lead);
+    line-height: 1.45;
+  }
+  .foto {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-schratter);
+  }
+  .fototaste {
+    display: block;
+    width: 100%;
+  }
+  .leise {
+    color: var(--color-asphalt);
+  }
+  .klein {
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+  .feldname {
+    color: var(--color-asphalt);
+    font-size: var(--text-small);
+    font-stretch: 100%;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+  .link {
+    color: var(--color-rot);
+    font-weight: 700;
+    text-decoration: underline 2px;
+    text-underline-offset: 0.25em;
+  }
+  .link:hover {
+    color: var(--color-rot-dunkel);
+  }
+
+  /* Botones */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.7rem 1.25rem;
+    border-radius: var(--radius-schratter);
+    background: var(--color-rot);
+    color: var(--color-lack);
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: background-color 150ms;
+  }
+  .btn:hover {
+    background: var(--color-rot-dunkel);
+  }
+  .btn-weiss {
+    background: var(--color-lack);
+    color: var(--color-anthrazit);
+  }
+  .btn-weiss:hover {
+    background: var(--color-beton);
+  }
+  .btn-linie {
+    background: none;
+    color: inherit;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .btn-linie:hover {
+    background: var(--color-beton);
+  }
+  .balken .btn-linie:hover {
+    background: var(--color-rot-dunkel);
+  }
+
+  /* Cabecera */
+  .kopf {
+    background: var(--color-lack);
+    border-bottom: 1px solid var(--color-linie);
+    z-index: 40;
+  }
+  .kopfzeile {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 4.25rem;
+  }
+  .marke {
+    display: grid;
+    gap: 0.25rem;
+    margin-right: auto;
+  }
+  .marke img {
+    width: 148px;
+    height: auto;
+  }
+  .marke span {
+    padding-left: 3px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1;
+  }
+  .hauptnav {
+    display: none;
+    gap: 1.5rem;
+  }
+  .hauptnav a {
+    padding-block: 0.75rem;
+    font-weight: 600;
+    box-shadow: inset 0 -3px 0 transparent;
+  }
+  .hauptnav a:hover {
+    box-shadow: inset 0 -3px 0 var(--color-linie);
+  }
+  .hauptnav a[aria-current="page"] {
+    box-shadow: inset 0 -3px 0 var(--color-rot);
+  }
+  .kopf .btn {
+    display: none;
+  }
+  .menuetaste {
+    min-height: 3rem;
+    padding-inline: 0.25rem;
+    font-weight: 700;
+  }
+  .mobilnav {
+    border-top: 1px solid var(--color-linie);
+    padding-block: 0.5rem 1rem;
+  }
+  .mobilnav a {
+    display: block;
+    padding-block: 0.8rem;
+    font-size: var(--text-h3);
+    font-weight: 700;
+  }
+  .mobilnav a[aria-current="page"] {
+    color: var(--color-rot);
+  }
+
+  /* Barra roja */
+  .balken {
+    background: var(--color-rot);
+    color: var(--color-lack);
+  }
+  .balken :focus-visible,
+  .fuss :focus-visible,
+  .lightbox :focus-visible {
+    outline-color: var(--color-lack);
+  }
+  .heldbild {
+    width: 100%;
+    height: 16rem;
+    object-fit: cover;
+    object-position: 50% 62%;
+  }
+  .heldtext {
+    display: grid;
+    gap: 1.5rem 4rem;
+    padding-block: clamp(1.75rem, 3.4vw, 3.25rem);
+  }
+  .heldtext h1 {
+    font-size: var(--text-display);
+  }
+  .heldtext p {
+    max-width: 34ch;
+    font-size: var(--text-lead);
+    line-height: 1.45;
+  }
+  .aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .aktionen .btn {
+    flex: 1;
+  }
+  .lema {
+    padding-block: 0.8rem;
+    font-family: var(--font-archivo-kursiv), Arial, sans-serif;
+    font-size: var(--text-h3);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  /* Portada: Transport y Erdbau */
+  .sparten {
+    display: grid;
+    gap: clamp(2.5rem, 4vw, 4rem);
+  }
+  .sparten h2 {
+    margin-block: 1.75rem 1rem;
+  }
+  .sparten li {
+    border-top: 1px solid var(--color-linie);
+  }
+  .sparten li a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1rem 1.5rem;
+    padding-block: 1rem;
+  }
+  .sparten li a:hover h3 {
+    color: var(--color-rot);
+  }
+  .sparten li b {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .sparten li span {
+    grid-column: 1;
+  }
+
+  /* Dos columnas: título a la izquierda, contenido a la derecha */
+  .geteilt {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  }
+
+  /* Escala de toneladas */
+  .waage {
+    display: grid;
+    gap: 1.6rem;
+  }
+  .waage li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0.5rem 1rem;
+  }
+  .waage .tonnen {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+    font-stretch: var(--breit);
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .waage .last {
+    grid-column: 1 / -1;
+    height: 0.75rem;
+    background: var(--color-anthrazit);
+  }
+
+  /* Fotos de obra */
+  .baustellen {
+    display: grid;
+    gap: 2rem 1.5rem;
+  }
+  .baustellen .foto {
+    aspect-ratio: 4 / 3;
+  }
+  .baustellen figcaption {
+    margin-top: 0.65rem;
+  }
+
+  /* Filas separadas por líneas */
+  .zeilen > li {
+    border-top: 1px solid var(--color-linie);
+    padding-block: 1.1rem;
+  }
+  .zeilen > li:last-child {
+    border-bottom: 1px solid var(--color-linie);
+  }
+  .stelle {
+    display: grid;
+    gap: 0.25rem 2rem;
+    align-items: baseline;
+  }
+  a.stelle:hover h3 {
+    color: var(--color-rot);
+  }
+
+  /* Leistungen */
+  .leistung {
+    display: grid;
+    gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    border-top: 1px solid var(--color-linie);
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+  }
+  .leistung .foto {
+    aspect-ratio: 3 / 2;
+  }
+
+  /* Fuhrpark */
+  .maschine {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+  }
+  .maschine .fototaste {
+    grid-row: span 2;
+  }
+  .maschine .foto {
+    aspect-ratio: 4 / 3;
+  }
+  .maschine .wert {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Listas con viñeta y texto legal */
+  .punkte {
+    list-style: disc;
+    padding-left: 1.2em;
+  }
+  .punkte li {
+    padding-left: 0.2em;
+    margin-top: 0.35rem;
+  }
+  .punkte li::marker {
+    color: var(--color-asphalt);
+  }
+  .rechtstext {
+    max-width: 65ch;
+  }
+  .rechtstext h2 {
+    margin-block: 2.75rem 0.75rem;
+    font-size: var(--text-h3);
+    font-stretch: 100%;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+  .rechtstext > h2:first-child {
+    margin-top: 0;
+  }
+  .rechtstext h3 {
+    margin-block: 1.5rem 0.35rem;
+    font-size: var(--text-body);
+  }
+  .rechtstext p + p {
+    margin-top: 1rem;
+  }
+
+  /* Filtros de la galería */
+  .filter {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: var(--radius-schratter);
+    background: var(--color-beton);
+    font-weight: 600;
+  }
+  .filter:hover {
+    background: var(--color-linie);
+  }
+  .filter[aria-pressed="true"] {
+    background: var(--color-anthrazit);
+    color: var(--color-lack);
+  }
+
+  /* Visor de fotos */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: var(--color-anthrazit);
+    color: var(--color-lack);
+  }
+  .lightbox-taste {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex: none;
+  }
+
+  /* Pie */
+  .fuss {
+    margin-top: auto;
+    background: var(--color-anthrazit);
+    color: var(--color-lack);
+  }
+  .fuss-spalten {
+    display: grid;
+    gap: 2.5rem 2rem;
+    padding-block: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1.8;
+  }
+  .fuss h2 {
+    margin-bottom: 0.5rem;
+    font-size: var(--text-body);
+    font-stretch: 100%;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.55;
+  }
+  .fuss p,
+  .fuss li {
+    color: var(--color-linie);
+  }
+  .fuss a:hover {
+    color: var(--color-lack);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .platte {
+    display: inline-block;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-schratter);
+    background: var(--color-lack);
+  }
+  .platte img {
+    width: 168px;
+    height: auto;
+  }
+  .fuss-recht {
+    border-top: 1px solid var(--color-asphalt);
+    padding-block: 1.5rem;
+    font-size: var(--text-small);
+  }
+  .fuss-recht ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+  }
+
+  /* Barra de llamada en móvil */
+  .anrufleiste {
+    position: sticky;
+    bottom: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+  }
+  .anrufleiste .btn {
+    min-height: 3.5rem;
+    border-radius: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .baustellen {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .fuss-spalten {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .kopf {
+      position: sticky;
+      top: 0;
+    }
+    .kopfzeile {
+      min-height: 5rem;
+    }
+    .marke img {
+      width: 168px;
+    }
+    .kopf .btn {
+      display: inline-flex;
+    }
+    .heldbild {
+      height: clamp(17rem, 58vh, 41rem);
+    }
+    .heldtext {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+    }
+    .aktionen .btn {
+      flex: none;
+    }
+    .sparten {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .geteilt {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+    .geteilt-bild {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+    }
+    .baustellen-versetzt {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .baustellen-versetzt > :nth-child(4n + 1),
+    .baustellen-versetzt > :nth-child(4n) {
+      grid-column: span 7;
+    }
+    .baustellen-versetzt > :nth-child(4n + 2),
+    .baustellen-versetzt > :nth-child(4n + 3) {
+      grid-column: span 5;
+    }
+    .baustellen-versetzt .foto {
+      aspect-ratio: auto;
+      height: clamp(15rem, 31vw, 27rem);
+    }
+    .stelle {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .leistung {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .maschine {
+      grid-template-columns: 9rem minmax(0, 4fr) minmax(0, 3fr);
+      gap: 0.25rem 2rem;
+    }
+    .maschine .fototaste {
+      grid-row: auto;
+    }
+    .maschine .wert {
+      text-align: right;
+    }
+    .anrufleiste {
+      display: none;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .baustellen-drei {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .fuss-spalten {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .hauptnav {
+      display: flex;
+    }
+    .menuetaste,
+    .mobilnav {
+      display: none;
+    }
+  }
 }
 
-/* Focus styles for accessibility */
-*:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
-/* Selection color */
-::selection {
-  background-color: var(--color-brand-soft);
-  color: var(--color-brand-dark);
-}
-
-/* Scrollbar styles */
-::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
-}
-
-::-webkit-scrollbar-track {
-  background: #FFFFFF;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #0B0F14;
-  border-radius: 6px;
-  border: 2px solid #FFFFFF;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #1F2937;
-}
-
-/* Firefox scrollbar */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #0B0F14 #FFFFFF;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

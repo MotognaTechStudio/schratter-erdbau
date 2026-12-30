@@ -1,30 +1,35 @@
 import type { Metadata } from "next";
-import { Montserrat, Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CallBar from "@/components/CallBar";
 
-const montserrat = Montserrat({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-heading",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
-  weight: ["600", "700", "800"],
 });
 
-const inter = Inter({
+// Solo para el lema «Ihr Partner am Bau»
+const archivoKursiv = Archivo({
   subsets: ["latin"],
-  variable: "--font-body",
+  weight: "700",
+  style: "italic",
+  variable: "--font-archivo-kursiv",
   display: "swap",
-  weight: ["400", "500", "600"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://schratter-erdbau.at"),
   title: {
     default: "Schratter Erdbau GmbH | Transport & Erdbau aus Kapfenberg",
     template: "%s | Schratter Erdbau GmbH",
   },
   description:
-    "Ihr verlässlicher Partner für Baustellen-Transporte, Tieflader, Kran- und Baggerarbeiten in der Obersteiermark. Schotter & Humus Lieferungen aus Kapfenberg.",
+    "Baustellen-Transporte, Tieflader, Kran- und Baggerarbeiten, Kelleraushub, Schotter und Humus. Familienbetrieb aus Kapfenberg, seit 1983.",
   keywords: [
     "Transport",
     "Erdbau",
@@ -49,13 +54,13 @@ export const metadata: Metadata = {
     siteName: "Schratter Erdbau GmbH",
     title: "Schratter Erdbau GmbH | Transport & Erdbau aus Kapfenberg",
     description:
-      "Ihr verlässlicher Partner für Baustellen-Transporte, Tieflader, Kran- und Baggerarbeiten in der Obersteiermark.",
+      "Baustellen-Transporte, Tieflader, Kran- und Baggerarbeiten in der Obersteiermark. Familienbetrieb seit 1983.",
     images: [
       {
-        url: "/images/logo-icon/Schratter-icon.png",
-        width: 512,
-        height: 512,
-        alt: "Schratter Erdbau GmbH Logo",
+        url: "/images/og-schratter.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Schratter Tieflader mit verladenem Kettenbagger",
       },
     ],
   },
@@ -77,11 +82,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de" className={`${montserrat.variable} ${inter.variable}`}>
-      <body className="min-h-screen flex flex-col">
+    <html lang="de" className={`${archivo.variable} ${archivoKursiv.variable}`}>
+      <body className="flex min-h-dvh flex-col">
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <CallBar />
       </body>
     </html>
   );

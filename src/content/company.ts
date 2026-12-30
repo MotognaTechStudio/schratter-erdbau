@@ -28,37 +28,19 @@ export const company = {
     facebook: "https://www.facebook.com/Schratter.Erdbau",
     instagram: "https://www.instagram.com/schrattererdbaugmbh/",
   },
-  values: [
-    "Zuverlässigkeit",
-    "Präzision",
-    "Handschlagqualität",
-  ],
 };
 
-export const trustBadges = [
-  {
-    id: "seit1983",
-    title: "Seit 1983",
-    description: "Über 40 Jahre Erfahrung",
-  },
-  {
-    id: "familienunternehmen",
-    title: "Familienunternehmen",
-    description: "Bereits in 2. Generation",
-  },
-  {
-    id: "regional",
-    title: "Regional in der Obersteiermark",
-    description: "Ihr Partner vor Ort",
-  },
-  {
-    id: "fuhrpark",
-    title: "Moderner Fuhrpark",
-    description: "Leistungsstarke Maschinen",
-  },
+export const phoneHref = `tel:${company.contact.phone.replace(/\s/g, "")}`;
+export const mailHref = `mailto:${company.contact.email}`;
+export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${company.name}, ${company.address.street}, ${company.address.zip} ${company.address.city}`
+)}`;
+
+export const navLinks = [
+  { href: "/leistungen", label: "Leistungen" },
+  { href: "/fuhrpark", label: "Fuhrpark" },
+  { href: "/galerie", label: "Baustellen" },
+  { href: "/ueber-uns", label: "Betrieb" },
+  { href: "/jobs", label: "Jobs" },
+  { href: "/kontakt", label: "Kontakt" },
 ];
-
-export const aboutText = {
-  short: "Schratter Erdbau GmbH blickt auf eine über 40-jährige Erfolgsgeschichte im Bereich Erdbau und Transportdienstleistungen zurück. Gegründet 1983 von Hugo und Brigitte Schratter, wird das Familienunternehmen seit 2010 von Petra Zerner und Manfred Zerner in zweiter Generation geführt.",
-  values: "Durch jahrzehntelange Erfahrung, moderne Technik und ein eingespieltes Team steht die Schratter Erdbau GmbH für Zuverlässigkeit, Präzision und Handschlagqualität – Werte, auf die Kunden seit 1983 vertrauen.",
-};

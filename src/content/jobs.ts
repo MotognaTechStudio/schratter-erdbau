@@ -3,7 +3,7 @@ export interface Job {
   title: string;
   location: string;
   type: string;
-  description: string;
+  short: string;
   requirements: string[];
   benefits: string[];
 }
@@ -12,10 +12,9 @@ export const jobs: Job[] = [
   {
     id: "lkw-fahrer-ladekran",
     title: "LKW-Fahrer/in mit Ladekran",
+    short: "Führerschein C und E, C 95, Autokranführerschein",
     location: "Bezirk Bruck an der Mur",
     type: "Vollzeit",
-    description:
-      "Wir sind ein renommiertes Transportunternehmen, welches auf Baustellen- und Tieflader-Transporte, Kran- und Baggerarbeiten, Kelleraushub und Außenanlagen, Schotter- und Humuslieferungen spezialisiert ist.",
     requirements: [
       "Führerschein C & E erforderlich",
       "C 95 erforderlich",
@@ -26,17 +25,16 @@ export const jobs: Job[] = [
     ],
     benefits: [
       "Saisonelle Vollzeit",
-      "Entlohnung nach KV Überbezahlung bei ausreichender Qualifikation möglich",
+      "Entlohnung nach KV, Überbezahlung bei ausreichender Qualifikation möglich",
       "Arbeitszeiten nach Vereinbarung",
     ],
   },
   {
     id: "bagger-fahrer",
     title: "Bagger-Fahrer/in",
+    short: "Führerschein B auf F, Praxis mit Radbagger",
     location: "Bezirk Bruck an der Mur",
     type: "Vollzeit",
-    description:
-      "Wir sind ein renommiertes Transportunternehmen, welches auf Baustellen- und Tieflader-Transporte, Kran- und Baggerarbeiten, Kelleraushub und Außenanlagen, Schotter- und Humuslieferungen spezialisiert ist.",
     requirements: [
       "Führerschein B auf F erforderlich (E von Vorteil)",
       "Ausreichende Deutschkenntnisse zur Verständigung",
@@ -45,17 +43,16 @@ export const jobs: Job[] = [
     ],
     benefits: [
       "Saisonelle Vollzeit",
-      "Entlohnung nach KV Überbezahlung bei ausreichender Qualifikation möglich",
+      "Entlohnung nach KV, Überbezahlung bei ausreichender Qualifikation möglich",
       "Arbeitszeiten nach Vereinbarung",
     ],
   },
   {
     id: "lkw-fahrer",
     title: "LKW-Fahrer/in",
+    short: "Führerschein C, C 95",
     location: "Bezirk Bruck an der Mur",
     type: "Vollzeit",
-    description:
-      "Wir sind ein renommiertes Transportunternehmen, welches auf Baustellen- und Tieflader-Transporte, Kran- und Baggerarbeiten, Kelleraushub und Außenanlagen, Schotter- und Humuslieferungen spezialisiert ist.",
     requirements: [
       "Führerschein C erforderlich (E von Vorteil)",
       "C 95 erforderlich",
@@ -65,7 +62,7 @@ export const jobs: Job[] = [
     ],
     benefits: [
       "Saisonelle Vollzeit",
-      "Entlohnung nach KV Überbezahlung bei ausreichender Qualifikation möglich",
+      "Entlohnung nach KV, Überbezahlung bei ausreichender Qualifikation möglich",
       "Arbeitszeiten nach Vereinbarung",
     ],
   },

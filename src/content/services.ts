@@ -1,97 +1,101 @@
-import { Truck, Container, Construction, Shovel, Home, TreePine, Mountain } from "lucide-react";
-
 export interface Service {
   id: string;
   title: string;
-  description: string;
-  icon: typeof Truck;
+  short: string;
+  /** Dato técnico para la lista de portada. */
+  value?: string;
   features: string[];
-  image?: string;
+  image: string;
+  imageAlt: string;
 }
 
-export const services: Service[] = [
+export interface ServiceGroup {
+  id: string;
+  title: string;
+  image: string;
+  imageAlt: string;
+  services: Service[];
+}
+
+const foto = (file: string) => `/images/Schratter-images/${file}`;
+
+export const serviceGroups: ServiceGroup[] = [
   {
-    id: "baustellen-transporte",
-    title: "Baustellen-Transporte",
-    description: "Zuverlässige Transporte für Ihre Baustelle mit modernem Fuhrpark.",
-    icon: Truck,
-    features: [
-      "Kipper-Transporte",
-      "Materiallieferung",
-      "Termingerechte Zustellung",
+    id: "transport",
+    title: "Transport",
+    image: foto("schotter-lieferung.jpg"),
+    imageAlt: "Drei weiße MAN-Kipper mit Schratter-Schriftzug am Betriebsgelände",
+    services: [
+      {
+        id: "baustellen-transporte",
+        title: "Baustellen-Transporte",
+        short: "Zu- und Abtransport mit Kipper",
+        features: ["Kipper-Transporte", "Materiallieferung", "Termingerechte Zustellung"],
+        image: foto("Baustelle19.jpeg"),
+        imageAlt: "Drei Schratter-Kipper hintereinander auf einer Bergstraße",
+      },
+      {
+        id: "tieflader-transporte",
+        title: "Tieflader-Transporte",
+        short: "Baumaschinen und Geräte",
+        value: "bis 23 t",
+        features: [
+          "Tieflader bis 23 t Nutzlast",
+          "3-Achs-Rampenwagen bis 14 t Nutzlast",
+          "Überbreite möglich",
+        ],
+        image: foto("Lkw3.jpeg"),
+        imageAlt: "Kettenbagger auf dem Tieflader",
+      },
+      {
+        id: "kranarbeiten",
+        title: "Kranarbeiten",
+        short: "Heben und Versetzen mit dem Ladekran",
+        features: ["Ladekran-Arbeiten", "Versetzarbeiten", "Montagearbeiten"],
+        image: foto("Kranwagen.jpeg"),
+        imageAlt: "Schratter-LKW mit ausgefahrenem Ladekran in einem Innenhof",
+      },
+      {
+        id: "schotter-humus",
+        title: "Schotter und Humus",
+        short: "Lieferung frei Baustelle",
+        features: ["Schotter in verschiedenen Körnungen", "Humus", "Andere Schüttgüter"],
+        image: foto("Baustelle14.jpeg"),
+        imageAlt: "Geliefertes Schüttgut neben einem Haus, dahinter ein Schratter-LKW mit Greifer",
+      },
     ],
-    image: "/images/Schratter-images/kipper-transport.jpg",
   },
   {
-    id: "tieflader-transporte",
-    title: "Tieflader-Transporte",
-    description: "Transport von schweren Maschinen und Baugeräten.",
-    icon: Container,
-    features: [
-      "Bis zu 14to Nutzlast",
-      "3-Achs Rampenwagen",
-      "Überbreite möglich",
+    id: "erdbau",
+    title: "Erdbau",
+    image: foto("Baustelle17.jpeg"),
+    imageAlt: "Baustelle mit Kettenbagger, Dumper und Minibagger",
+    services: [
+      {
+        id: "baggerarbeiten",
+        title: "Baggerarbeiten",
+        short: "Vom Minibagger bis zum Kettenbagger",
+        value: "1,8 bis 23 t",
+        features: ["Minibagger ab 1,8 t", "Radbagger mit 8,5 t", "Kettenbagger bis 23 t"],
+        image: foto("radbagger-8-5t.jpeg"),
+        imageAlt: "Radbagger beim Aushub vor Einfamilienhäusern",
+      },
+      {
+        id: "kelleraushub",
+        title: "Kelleraushub",
+        short: "Aushub für Keller und Fundamente",
+        features: ["Aushub", "Abtransport des Materials", "Verfüllung"],
+        image: foto("Baustelle13.jpeg"),
+        imageAlt: "Kettenbagger beim Aushub einer Baugrube",
+      },
+      {
+        id: "aussenanlagen",
+        title: "Außenanlagen",
+        short: "Gelände, Entwässerung, Vorarbeiten für Pflaster",
+        features: ["Geländemodellierung", "Vorarbeiten für Pflaster", "Entwässerung"],
+        image: foto("aussenanlagen-steinmauer.jpg"),
+        imageAlt: "Steinmauer mit Stufen aus großen Steinen",
+      },
     ],
-    image: "/images/Schratter-images/tieflader-transport.jpg",
-  },
-  {
-    id: "kranarbeiten",
-    title: "Kran- & Ladekranarbeiten",
-    description: "Präzise Kranarbeiten für schwere Lasten.",
-    icon: Construction,
-    features: [
-      "Ladekran-Arbeiten",
-      "Versetzarbeiten",
-      "Montagearbeiten",
-    ],
-    image: "/images/Schratter-images/kran-arbeiten.jpg",
-  },
-  {
-    id: "baggerarbeiten",
-    title: "Baggerarbeiten",
-    description: "Professionelle Baggerarbeiten mit verschiedenen Maschinengrößen.",
-    icon: Shovel,
-    features: [
-      "Mini-Bagger ab 1,8to",
-      "Mobilbagger bis 8,5to",
-      "Kettenbagger bis 23to",
-    ],
-    image: "/images/Schratter-images/bagger-arbeit.jpg",
-  },
-  {
-    id: "kelleraushub",
-    title: "Kelleraushub",
-    description: "Fachgerechter Aushub für Keller und Fundamente.",
-    icon: Home,
-    features: [
-      "Präziser Aushub",
-      "Materialabtransport",
-      "Verfüllung",
-    ],
-    image: "/images/Schratter-images/kelleraushub-projekt.jpg",
-  },
-  {
-    id: "aussenanlagen",
-    title: "Außenanlagen",
-    description: "Gestaltung und Vorbereitung von Außenanlagen.",
-    icon: TreePine,
-    features: [
-      "Geländemodellierung",
-      "Pflastervorarbeiten",
-      "Entwässerung",
-    ],
-    image: "/images/Schratter-images/aussenanlagen-gestaltung.jpg",
-  },
-  {
-    id: "schotter-humus",
-    title: "Schotter- & Humuslieferung",
-    description: "Lieferung von Schotter, Humus und anderen Schüttgütern.",
-    icon: Mountain,
-    features: [
-      "Schotter verschiedener Körnung",
-      "Humus",
-      "Lieferung frei Baustelle",
-    ],
-    image: "/images/Schratter-images/schotter-lieferung.jpg",
   },
 ];
