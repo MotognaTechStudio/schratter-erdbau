@@ -1,14 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
-import PhotoGrid from "@/components/PhotoGrid";
-import WeightScale from "@/components/WeightScale";
+import MachinePicker from "@/components/MachinePicker";
+import PhotoStrip from "@/components/PhotoStrip";
+import ServiceExplorer from "@/components/ServiceExplorer";
+import Story from "@/components/Story";
 import { mailHref, phoneHref } from "@/content/company";
 import { galleryImages } from "@/content/gallery";
 import { jobs } from "@/content/jobs";
-import { serviceGroups } from "@/content/services";
 
-// Kipper am Berg, Ladekran, Ortszentrum, Aushub
-const homePhotoIds = ["27", "29", "20", "22"];
+const homePhotoIds = ["27", "29", "20", "25", "12", "22", "7", "17"];
 
 export default function Home() {
   const homePhotos = homePhotoIds.flatMap(
@@ -17,8 +17,9 @@ export default function Home() {
 
   return (
     <>
-      <section>
-        <Image
+      <section className="held">
+        <div className="heldrahmen">
+          <Image
           className="heldbild"
           src="/images/Schratter-images/Tieflader nutzlast 23to.jpeg"
           alt="Schratter Tieflader mit verladenem Kettenbagger, gezogen von einem Kipper mit Ladekran"
@@ -26,7 +27,8 @@ export default function Home() {
           height={1152}
           sizes="100vw"
           priority
-        />
+          />
+        </div>
         <div className="balken">
           <div className="heldtext rahmen">
             <h1>Transport und Erdbau aus Kapfenberg</h1>
@@ -48,53 +50,25 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="abschnitt rahmen sparten">
-        {serviceGroups.map((group) => (
-          <div key={group.id}>
-            <Image
-              className="foto aspect-[3/2]"
-              src={group.image}
-              alt={group.imageAlt}
-              width={1024}
-              height={683}
-              sizes="(min-width: 48rem) 50vw, 100vw"
-            />
-            <h2>{group.title}</h2>
-            <ul>
-              {group.services.map((service) => (
-                <li key={service.id}>
-                  <Link href={`/leistungen#${service.id}`}>
-                    <h3>{service.title}</h3>
-                    {service.value && <b>{service.value}</b>}
-                    <span className="klein leise">{service.short}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </section>
+      <Story />
+
+      <ServiceExplorer />
 
       <section className="bg-beton">
-        <div className="abschnitt rahmen geteilt">
-          <div>
-            <h2>Der passende Bagger für jede Baustelle</h2>
-            <p className="mt-5 mb-6 max-w-[36ch]">
-              Vom schmalen Gartenzugang bis zum großen Aushub. Dazu Walze,
-              Dumper, Rüttelplatte und Stampfer.
-            </p>
+        <div className="abschnitt rahmen">
+          <h2>Welche Maschine passt auf Ihre Baustelle?</h2>
+          <MachinePicker />
+          <p className="mt-10">
             <Link className="link" href="/fuhrpark">
               Ganzen Fuhrpark ansehen
             </Link>
-          </div>
-          <WeightScale />
+          </p>
         </div>
       </section>
 
-      <section className="abschnitt rahmen">
-        <h2 className="mb-10">Von unseren Baustellen</h2>
-        <PhotoGrid images={homePhotos} layout="versetzt" />
-        <p className="mt-8">
+      <section className="abschnitt">
+        <PhotoStrip title="Von unseren Baustellen" images={homePhotos} />
+        <p className="rahmen mt-8">
           <Link className="link" href="/galerie">
             Alle Fotos ansehen
           </Link>

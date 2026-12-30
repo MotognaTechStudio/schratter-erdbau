@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import ContactStrip from "@/components/ContactStrip";
 import FleetList from "@/components/FleetList";
+import MachinePicker from "@/components/MachinePicker";
 import PageHeader from "@/components/PageHeader";
-import WeightScale from "@/components/WeightScale";
 import { fleetCategories, fleetItems } from "@/content/fleet";
 
 export const metadata: Metadata = {
@@ -16,13 +16,13 @@ export default function FuhrparkPage() {
     <>
       <PageHeader title="Fuhrpark">
         Bagger von 1,8 bis 23 t, dazu die LKW, die sie auf Ihre Baustelle
-        bringen.
+        bringen. Wählen Sie eine Maschine und drehen Sie sie.
       </PageHeader>
 
       <section className="bg-beton">
-        <div className="abschnitt rahmen geteilt">
-          <h2>Unsere Bagger im Vergleich</h2>
-          <WeightScale />
+        <div className="rahmen py-[clamp(1.5rem,4vw,3rem)]">
+          <h2 className="sr-only">Maschinen in 3D</h2>
+          <MachinePicker start="tieflader" />
         </div>
       </section>
 

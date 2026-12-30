@@ -1,3 +1,5 @@
+import type { ModelKey } from "@/three/machines";
+
 export interface FleetItem {
   id: string;
   name: string;
@@ -119,10 +121,19 @@ export const fleetItems: FleetItem[] = [
   },
 ];
 
-// Solo pesos de máquina; la carga útil de los remolques no se mezcla aquí.
-export const weightScale = [
-  { name: "Minibagger", use: "Enge Zugänge, kleine Baustellen", tonnes: 1.8 },
-  { name: "Bagger", use: "Mittlere Arbeiten", tonnes: 6 },
-  { name: "Radbagger", use: "Straßentauglich", tonnes: 8.5 },
-  { name: "Kettenbagger", use: "Schwere Arbeiten", tonnes: 23 },
+// Máquinas con modelo 3D, en el orden del selector.
+export const modelMachines: {
+  id: string;
+  model: ModelKey;
+  /** Se muestra si no hay peso ni carga útil confirmados. */
+  label?: string;
+  workLabel: string;
+}[] = [
+  { id: "minibagger-18", model: "minibagger", workLabel: "Graben lassen" },
+  { id: "bagger-6", model: "bagger", workLabel: "Graben lassen" },
+  { id: "radbagger", model: "radbagger", workLabel: "Graben lassen" },
+  { id: "kettenbagger", model: "kettenbagger", workLabel: "Graben lassen" },
+  { id: "kipper-4achs", model: "kipper", label: "Schüttgut", workLabel: "Kippen lassen" },
+  { id: "lkw-ladekran", model: "ladekran", label: "Heben und liefern", workLabel: "Heben lassen" },
+  { id: "tieflader", model: "tieflader", workLabel: "Rampen senken" },
 ];

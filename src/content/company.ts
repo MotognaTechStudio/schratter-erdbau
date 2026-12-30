@@ -37,6 +37,7 @@ export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encod
 )}`;
 
 export const navLinks = [
+  { href: "/", label: "Home" },
   { href: "/leistungen", label: "Leistungen" },
   { href: "/fuhrpark", label: "Fuhrpark" },
   { href: "/galerie", label: "Baustellen" },

@@ -79,12 +79,12 @@ Errores de formulario: texto en Rot con una frase que diga qué corregir. No dep
 
 ## 4. Tipografía
 
-**Una sola familia: Archivo** (Google Fonts, variable, licencia abierta). Es una grotesca robusta con eje de anchura. Ensanchada al 118 % y en peso 800 se acerca a las letras del logotipo; en ancho normal es cómoda para leer. Sustituye a Montserrat + Inter.
+**Una sola familia: Archivo** (Google Fonts, variable, licencia abierta). Es una grotesca robusta y cómoda para leer. Siempre en ancho normal, también en los titulares: la versión ensanchada queda reservada al logotipo. Sustituye a Montserrat + Inter.
 
 | Estilo | Tamaño (móvil a escritorio) | Peso / ancho | Interlínea |
 |---|---|---|---|
-| Display (H1 de portada) | 34 a 64 px | 800 / 118 % | 1,05 |
-| H1 interior y H2 | 28 a 42 px | 800 / 118 % | 1,05 |
+| Display (H1 de portada) | 30 a 46 px | 700 / 100 % | 1,1 |
+| H1 interior y H2 | 24 a 34 px | 700 / 100 % | 1,1 |
 | H3 | 20 a 24 px | 700 / 100 % | 1,25 |
 | Entradilla | 18 a 20 px | 400 / 100 % | 1,45 |
 | Texto | 17 px | 400 / 100 % | 1,55 |
@@ -138,7 +138,7 @@ Retirar `kipper-transport.jpg` (está girada). Cambiar las fotos de Kelleraushub
 ## 7. Componentes
 
 ### Cabecera
-Blanca, 80 px (68 en móvil). Logotipo a la izquierda, navegación, y a la derecha el teléfono en un botón rojo. La página actual lleva una línea roja de 3 px y `aria-current="page"`. Sin «Home»: lo hace el logotipo. En móvil, un botón con la palabra «Menü».
+Blanca, 80 px (68 en móvil). Logotipo a la izquierda, navegación, y a la derecha el teléfono en un botón rojo. La página actual lleva una línea roja de 3 px y `aria-current="page"`. «Home» va primero, aunque el logotipo también lleve a la portada. En móvil, un botón con la palabra «Menü».
 
 ### Barra roja
 El elemento propio de la marca. Va de borde a borde, plana. En portada lleva el H1 y las acciones, justo debajo de la foto. Al final de cada página, fina, lleva el lema. En páginas interiores no se repite arriba: allí el H1 va en antracita sobre blanco.
@@ -157,8 +157,19 @@ El texto dice lo que ocurre: «Jetzt anrufen», «Anfrage per E-Mail». No usar 
 ### Lista de servicios
 Dos columnas, **Transport** y **Erdbau**, que son las dos mitades del negocio y del logotipo. Cada una: una foto, un título y filas separadas por líneas. A la derecha de la fila, el dato técnico si existe. Sustituye a las tarjetas oscuras con icono.
 
-### Escala de toneladas
-Barras proporcionales al peso de la máquina (1,8 / 6 / 8,5 / 23 t). Contesta la pregunta real, qué máquina cabe y cuál hace falta. Solo compara valores del mismo tipo: no mezclar peso de máquina con carga útil.
+### Recorrido de obra en 3D (`Story`)
+El momento principal de la web. Va en la portada, después de la barra roja, y avanza con el scroll: llega el Tieflader y baja la excavadora, excava, carga el Kipper. Solo aparece una vez en toda la web. El texto va arriba, sobre fondo despejado; ninguna máquina lo tapa. Sin WebGL queda el texto.
+
+### Selector de maquinaria en 3D (`MachinePicker`)
+En `/fuhrpark` y en la portada. Siete máquinas en blanco, rojo y antracita, sin marcas de fabricante. Entran rodando, se giran arrastrando o con las flechas y hacen su trabajo al pulsar el botón. Sin figuras humanas ni textos de ayuda sobre la escena. Siempre lleva el botón «Echte Fotos»: el modelo ayuda a elegir, la foto demuestra lo que hay. Sin WebGL se ve la foto.
+
+Los modelos están hechos en código (`src/three/machines.ts`), en metros. Las medidas son aproximadas. Una máquina nueva se añade allí y en `modelMachines` de `src/content/fleet.ts`.
+
+### Servicios (`ServiceExplorer`)
+Lista grande sobre antracita con una foto al lado. La foto cambia con el servicio señalado; en el móvil, con el que pasa por el centro.
+
+### Cinta de fotos (`PhotoStrip`)
+De borde a borde, se desliza con el dedo o con los botones. Solo en la portada; no avanza sola.
 
 ### Fuhrpark
 Una fila por máquina distinta, sin duplicados: miniatura ampliable, nombre, para qué sirve y, a la derecha, peso o carga útil.
@@ -180,7 +191,15 @@ Fija abajo: «Jetzt anrufen» (dos tercios) y «E-Mail» (un tercio).
 Por defecto, ninguno. Solo para controles que lo necesitan (cerrar, anterior, siguiente), con `aria-label`.
 
 ### Foco y movimiento
-Foco: contorno de 3 px, antracita sobre claro y blanco sobre oscuro. Movimiento: solo como respuesta a una acción, 150 ms, y respetando `prefers-reduced-motion`. Sin animaciones de entrada ni tarjetas que se elevan.
+Foco: contorno de 3 px, antracita sobre claro y blanco sobre oscuro. 
+
+El movimiento imita a las máquinas: avanza, gira, levanta y descarga. No hay bloques que aparecen flotando.
+
+1. **Una entrada por visita:** la barra roja llega desde la izquierda al abrir la portada, menos de 1,2 s.
+2. **El scroll mueve la obra:** solo en el recorrido 3D. Hacia atrás, retrocede.
+3. **Lo demás responde a una acción:** elegir, girar, señalar, deslizar. Botones y enlaces, 150 ms.
+4. Nada se repite en bucle ni avanza solo.
+5. Con `prefers-reduced-motion`, todo queda quieto y completo: escena fija y los tres pasos a la vista.
 
 ## 8. Voz
 
@@ -203,9 +222,9 @@ Alemán de Austria, trato de «Sie», frases cortas. Se dice qué se hace, con q
 
 | Ruta | Estructura |
 |---|---|
-| `/` | Foto, barra roja, servicios en dos columnas, escala de toneladas, obras, empresa, empleo |
+| `/` | Foto, barra roja, recorrido 3D, servicios, selector 3D, cinta de fotos, empresa, empleo |
 | `/leistungen` | H1 e intro, bloque Transport y bloque Erdbau; cada servicio con foto propia, qué incluye y con qué máquina |
-| `/fuhrpark` | H1, escala de toneladas, tablas por categoría |
+| `/fuhrpark` | H1, selector 3D, tablas por categoría |
 | `/galerie` (menú: Baustellen) | Obras primero, máquinas después; filtros solo si aportan |
 | `/ueber-uns` (menú: Betrieb) | Historia en texto con 1983 y 2010, foto del equipo. Sin cifras repetidas ni tarjetas de valores |
 | `/jobs` | Puestos con requisitos y condiciones; la presentación de la empresa, una sola vez |
@@ -248,7 +267,9 @@ Los nombres de foto, en minúsculas y sin espacios, comas ni «ü»: Next.js no 
 - [ ] Los H1 y H2 tienen el tamaño del apartado 4, medido en el navegador.
 - [ ] No hay desplazamiento horizontal a 360 px.
 - [ ] Ninguna foto lleva velo o texto encima.
-- [ ] No hay sombras, degradados, círculos con icono ni flechas en botones.
+- [ ] El recorrido y el selector 3D funcionan con ratón, dedo y teclado, y hay alternativa sin WebGL.
+- [ ] Nada se mueve en bucle; con movimiento reducido no se pierde contenido.
+- [ ] No hay sombras (salvo dentro de las escenas 3D), degradados, círculos con icono ni flechas en botones.
 - [ ] Rojo solo en barras, botones y enlaces.
 - [ ] Todo funciona con teclado y el foco se ve.
 - [ ] Cada cifra coincide en todas las páginas y está confirmada.
