@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Entwurf Startseite | Schratter Erdbau GmbH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:400 var(--t-body)/1.55 var(--font);color:var(--anthrazit);background:var(--lack)}
+img{display:block;width:100%;object-fit:cover}
+a{color:inherit}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+h1,h2{font-stretch:var(--breit);font-weight:800;letter-spacing:-.015em;line-height:1.05;text-wrap:balance}
+h2{font-size:var(--t-h2)}
+h3{font-size:var(--t-h3);font-weight:700;line-height:1.25}
+:focus-visible{outline:3px solid var(--anthrazit);outline-offset:3px}
+.dunkel :focus-visible,.balken :focus-visible{outline-color:var(--lack)}
+.w{max-width:calc(var(--max) + 2*var(--rand));margin-inline:auto;padding-inline:var(--rand)}
+.abschnitt{padding-block:var(--abschnitt)}
+.beton{background:var(--beton)}
+.leise{color:var(--asphalt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.7rem 1.25rem;border-radius:var(--radius);font-weight:700;text-decoration:none;background:var(--rot);color:var(--lack);white-space:nowrap}
+.btn:hover{background:var(--rot-dunkel)}
+.btn.weiss{background:var(--lack);color:var(--anthrazit)}
+.btn.weiss:hover{background:var(--beton)}
+.btn.linie{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.linie:hover{background:var(--rot-dunkel)}
+.link{font-weight:700;color:var(--rot);text-underline-offset:.25em;text-decoration-thickness:2px}
+.link:hover{color:var(--rot-dunkel)}
+
+.kopf .w{display:flex;align-items:center;gap:2rem;min-height:5rem}
+.marke{text-decoration:none;display:grid;gap:.2rem;margin-right:auto}
+.marke img{width:168px;height:auto}
+.marke span{font-size:.8125rem;font-weight:600;letter-spacing:.06em;line-height:1;padding-left:3px}
+.kopf nav{display:flex;gap:1.75rem}
+.kopf nav a{text-decoration:none;font-weight:600;padding:.75rem 0;box-shadow:inset 0 -3px 0 transparent}
+.kopf nav a:hover{box-shadow:inset 0 -3px 0 var(--linie)}
+.menue{display:none;font:700 var(--t-body) var(--font);background:none;border:0;min-height:3rem;padding:0 .25rem;color:inherit}
+
+.held img{height:clamp(17rem,58vh,41rem);object-position:50% 62%}
+.balken{background:var(--rot);color:var(--lack)}
+.balken .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem 4rem;align-items:end;padding-block:clamp(1.75rem,3.4vw,3.25rem)}
+.balken h1{font-size:var(--t-display)}
+.balken p{font-size:var(--t-lead);line-height:1.45;max-width:34ch}
+.aktionen{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
+
+.sparten{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4vw,4rem)}
+.sparten img{aspect-ratio:3/2;border-radius:var(--radius)}
+.sparten h2{margin:1.75rem 0 1rem}
+.sparten li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1.5rem;padding:1rem 0;border-top:1px solid var(--linie)}
+.sparten li span{color:var(--asphalt);font-size:var(--t-small);grid-column:1}
+.sparten li b{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;grid-column:2;grid-row:1}
+
+.park{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2.5rem clamp(2rem,5vw,5rem)}
+.park>div>p{margin:1.25rem 0 1.5rem;max-width:36ch}
+.gewicht{display:grid;gap:1.6rem}
+.gewicht li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.5rem 1rem}
+.gewicht .n{font-weight:700;font-size:var(--t-h3);line-height:1.2}
+.gewicht .n small{display:block;font-weight:400;font-size:var(--t-small);color:var(--asphalt);margin-top:.15rem}
+.gewicht .t{font-size:clamp(1.75rem,1.2rem + 2vw,2.75rem);font-weight:800;font-stretch:var(--breit);line-height:1;font-variant-numeric:tabular-nums}
+.gewicht i{grid-column:1/-1;height:.75rem;background:var(--anthrazit);width:calc(var(--g)/23*100%)}
+
+.bilder{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2rem 1.5rem;margin-top:2.5rem}
+.bilder figure:nth-child(1){grid-column:span 7}.bilder figure:nth-child(2){grid-column:span 5}
+.bilder figure:nth-child(3){grid-column:span 5}.bilder figure:nth-child(4){grid-column:span 7}
+.bilder img{height:clamp(15rem,31vw,27rem);border-radius:var(--radius)}
+figcaption{margin-top:.65rem;font-size:var(--t-small);color:var(--asphalt)}
+
+.haus{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.haus img{aspect-ratio:3/2;border-radius:var(--radius)}
+.haus p{margin-top:1.25rem;max-width:46ch}
+
+.stellen{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2rem clamp(2rem,5vw,5rem)}
+.stellen li{border-top:1px solid var(--asphalt);padding:1.1rem 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.25rem 2rem;align-items:baseline}
+.stellen li:last-child{border-bottom:1px solid var(--asphalt)}
+
+.dunkel{background:var(--anthrazit);color:var(--lack)}
+.dunkel .leise{color:var(--linie)}
+.kontakt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,3fr) minmax(0,2fr);gap:2.5rem 2rem;padding-block:clamp(3rem,5vw,4.5rem)}
+.kontakt h2{font-size:var(--t-body);font-stretch:100%;font-weight:700;letter-spacing:0;line-height:1.55;margin-bottom:.5rem}
+.kontakt p,.kontakt li{color:var(--linie);line-height:1.8}
+.dunkel a{text-decoration:none}.dunkel a:hover{color:var(--lack);text-decoration:underline;text-underline-offset:.25em}
+.platte{display:inline-block;background:var(--lack);padding:.75rem 1rem;border-radius:var(--radius)}.platte img{width:168px;height:auto}
+.fuss{border-top:1px solid var(--asphalt);padding-block:1.75rem;font-size:var(--t-small)}
+.fuss .w{display:flex;flex-wrap:wrap;gap:.75rem 2rem}
+.fuss .w>:first-child{margin-right:auto}
+.schluss{background:var(--rot);color:var(--lack);text-align:right;font-style:italic;font-weight:700;font-size:var(--t-h3);padding-block:.8rem}
+.anrufleiste{display:none}
+
+@media(max-width:62rem){.kontakt{grid-template-columns:repeat(2,minmax(0,1fr))}.kopf nav,.kopf .btn{display:none}.menue{display:block}.kopf .w{min-height:4.25rem}}
+@media(max-width:48rem){
+ .balken .w,.sparten,.park,.haus,.stellen,.kontakt{grid-template-columns:minmax(0,1fr)}
+ .held img{height:16rem}.marke img{width:148px}
+ .bilder{grid-template-columns:minmax(0,1fr)}.bilder figure:nth-child(n){grid-column:auto}
+ .bilder img{height:auto;aspect-ratio:4/3}
+ .stellen li{grid-template-columns:minmax(0,1fr)}
+ .aktionen .btn{flex:1}
+ .anrufleiste{display:grid;grid-template-columns:2fr 1fr;position:sticky;bottom:0}
+ .anrufleiste a{border-radius:0;min-height:3.5rem}
+ .anrufleiste a+a{background:var(--lack);color:var(--anthrazit)}
+}
+</style>
+</head>
+<body>
+<header class="kopf"><div class="w">
+  <a class="marke" href="#"><img src="../../public/images/logo-icon/Schratter-logo-text.png" alt="Schratter" width="349" height="57"><span>ERDBAU GmbH</span></a>
+  <nav aria-label="Hauptnavigation"><a href="#leistungen">Leistungen</a><a href="#fuhrpark">Fuhrpark</a><a href="#baustellen">Baustellen</a><a href="#betrieb">Betrieb</a><a href="#jobs">Jobs</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="btn" href="tel:+436642050460">+43 664 20 50 460</a>
+  <button class="menue" type="button">Menü</button>
+</div></header>
+
+<main>
+<section>
+  <div class="held"><img src="../../public/images/Schratter-images/Tieflader nutzlast 23to.jpeg" alt="Schratter Tieflader mit verladenem Kettenbagger, gezogen von einem Kipper mit Ladekran"></div>
+  <div class="balken"><div class="w">
+    <h1>Transport und Erdbau aus Kapfenberg</h1>
+    <div><p>Wir führen Maschinen und Material, heben Keller aus und legen Außenanlagen an. In der Obersteiermark, seit 1983.</p>
+    <div class="aktionen"><a class="btn weiss" href="tel:+436642050460">Jetzt anrufen</a><a class="btn linie" href="mailto:office@schratter-erdbau.at">Anfrage per E-Mail</a></div></div>
+  </div></div>
+</section>
+
+<section class="abschnitt" id="leistungen"><div class="w sparten">
+  <div><img src="../../public/images/Schratter-images/schotter-lieferung.jpg" alt="Drei weiße MAN-Kipper mit Schratter-Schriftzug am Betriebsgelände" loading="lazy">
+    <h2>Transport</h2>
+    <ul>
+      <li><h3>Baustellen-Transporte</h3><span>Zu- und Abtransport mit Kipper</span></li>
+      <li><h3>Tieflader-Transporte</h3><b>bis 23 t</b><span>Baumaschinen und Geräte</span></li>
+      <li><h3>Kranarbeiten</h3><span>Heben und Versetzen mit dem Ladekran</span></li>
+      <li><h3>Schotter und Humus</h3><span>Lieferung frei Baustelle</span></li>
+    </ul></div>
+  <div><img src="../../public/images/Schratter-images/Baustelle17.jpeg" alt="Baustelle mit gemauertem Becken, Kettenbagger, Dumper und Minibagger" loading="lazy">
+    <h2>Erdbau</h2>
+    <ul>
+      <li><h3>Baggerarbeiten</h3><b>1,8 bis 23 t</b><span>Vom Minibagger bis zum Kettenbagger</span></li>
+      <li><h3>Kelleraushub</h3><span>Aushub, Abtransport und Verfüllung</span></li>
+      <li><h3>Außenanlagen</h3><span>Gelände, Entwässerung, Vorarbeiten für Pflaster</span></li>
+    </ul></div>
+</div></section>
+
+<section class="abschnitt beton" id="fuhrpark"><div class="w park">
+  <div><h2>Der passende Bagger für jede Baustelle</h2><p>Vom schmalen Gartenzugang bis zum großen Aushub. Dazu Walze, Dumper, Rüttelplatte und Stampfer.</p><a class="link" href="#fuhrpark">Ganzen Fuhrpark ansehen</a></div>
+  <ul class="gewicht">
+    <li><span class="n">Minibagger<small>Enge Zugänge, kleine Baustellen</small></span><span class="t">1,8 t</span><i style="--g:1.8"></i></li>
+    <li><span class="n">Bagger<small>Mittlere Arbeiten</small></span><span class="t">6 t</span><i style="--g:6"></i></li>
+    <li><span class="n">Radbagger<small>Straßentauglich</small></span><span class="t">8,5 t</span><i style="--g:8.5"></i></li>
+    <li><span class="n">Kettenbagger<small>Schwere Arbeiten</small></span><span class="t">23 t</span><i style="--g:23"></i></li>
+  </ul>
+</div></section>
+
+<section class="abschnitt" id="baustellen"><div class="w">
+  <h2>Von unseren Baustellen</h2>
+  <div class="bilder">
+    <figure><img src="../../public/images/Schratter-images/Baustelle19.jpeg" alt="Kipper-Kolonne auf einer Bergstraße" loading="lazy"><figcaption>Kipper im Einsatz am Berg</figcaption></figure>
+    <figure><img src="../../public/images/Schratter-images/Kranwagen.jpeg" alt="Roter Schratter-LKW mit ausgefahrenem Ladekran in einem Innenhof" loading="lazy"><figcaption>Kranarbeiten im Innenhof</figcaption></figure>
+    <figure><img src="../../public/images/Schratter-images/Baustelle11.jpeg" alt="Kipper und Bagger auf einem Platz vor historischen Gebäuden" loading="lazy"><figcaption>Erdarbeiten im Ortszentrum</figcaption></figure>
+    <figure><img src="../../public/images/Schratter-images/radbagger-8-5t.jpeg" alt="Radbagger beim Aushub vor Einfamilienhäusern" loading="lazy"><figcaption>Aushub mit dem 8,5-t-Radbagger</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="abschnitt beton" id="betrieb"><div class="w haus">
+  <img src="../../public/images/Schratter-images/Family.jpg" alt="Fuhrpark am Betriebsgelände in Kapfenberg" loading="lazy">
+  <div><h2>Ein Familienbetrieb in zweiter Generation</h2><p>Hugo und Brigitte Schratter haben die Firma 1983 gegründet. Seit 2010 führen sie Petra und Manfred Zerner.</p><p>Bei uns gilt Handschlagqualität: Was ausgemacht ist, das hält.</p></div>
+</div></section>
+
+<section class="abschnitt" id="jobs"><div class="w stellen">
+  <h2>Wir suchen Fahrer/innen</h2>
+  <ul>
+    <li><h3>LKW mit Ladekran</h3><span class="leise">Führerschein C und E, C 95, Autokranführerschein</span></li>
+    <li><h3>LKW</h3><span class="leise">Führerschein C, C 95</span></li>
+    <li><h3>Bagger</h3><span class="leise">Führerschein B auf F, Praxis mit Radbagger</span></li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="dunkel">
+  <div class="w kontakt" id="kontakt">
+    <div><span class="platte"><img src="../../public/images/logo-icon/Schratter-logo-text.png" alt="Schratter" width="349" height="57"></span></div>
+    <div><h2>Kontakt</h2><p>Petra Zerner<br><a href="tel:+436642050460">+43 664 20 50 460</a><br><a href="mailto:office@schratter-erdbau.at">office@schratter-erdbau.at</a></p></div>
+    <div><h2>Adresse</h2><p>Schratter Erdbau GmbH<br>Pötschenweg 1<br>8605 Kapfenberg</p></div>
+    <div><h2>Seiten</h2><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#fuhrpark">Fuhrpark</a></li><li><a href="#baustellen">Baustellen</a></li><li><a href="#betrieb">Betrieb</a></li><li><a href="#jobs">Jobs</a></li></ul></div>
+  </div>
+  <div class="fuss"><div class="w"><span>© Schratter Erdbau GmbH</span><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">Impressum</a><a href="#">Datenschutz</a></div></div>
+  <div class="schluss"><p class="w">Ihr Partner am Bau</p></div>
+</footer>
+<div class="anrufleiste"><a class="btn" href="tel:+436642050460">Jetzt anrufen</a><a class="btn" href="mailto:office@schratter-erdbau.at">E-Mail</a></div>
+</body>
+</html>

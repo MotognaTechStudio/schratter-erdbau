@@ -1,0 +1,25 @@
+/* Schratter Erdbau: tokens de marca. Fuente de los valores: master-doc.md */
+:root {
+  --rot: #B8161A;        /* rojo del logotipo */
+  --rot-dunkel: #8C0F13; /* hover y pressed */
+  --lack: #FFFFFF;       /* chapa blanca de la cabina */
+  --beton: #E8E9E7;      /* superficie alternativa */
+  --asphalt: #575C60;    /* texto secundario */
+  --anthrazit: #2A2D30;  /* texto y superficies oscuras */
+  --linie: #C9CCCE;      /* líneas; texto secundario sobre antracita */
+
+  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --breit: 100%;         /* ancho de los titulares */
+
+  --t-display: clamp(1.875rem, 1.5rem + 1.6vw, 2.875rem);
+  --t-h2: clamp(1.5rem, 1.3rem + 0.85vw, 2.125rem);
+  --t-h3: clamp(1.25rem, 1.15rem + .4vw, 1.5rem);
+  --t-lead: clamp(1.125rem, 1.08rem + .2vw, 1.25rem);
+  --t-body: 1.0625rem;
+  --t-small: .9375rem;
+
+  --radius: 2px;
+  --rand: clamp(1.25rem, 4vw, 4rem);     /* margen lateral */
+  --abschnitt: clamp(4rem, 8vw, 7.5rem); /* aire entre secciones */
+  --max: 82rem;
+}

@@ -1,167 +1,139 @@
+import type { ModelKey } from "@/three/machines";
+
 export interface FleetItem {
   id: string;
   name: string;
-  capacity?: string;
-  features: string[];
+  /** Peso, carga útil u otro dato confirmado. */
+  value?: string;
+  use: string;
   category: "lkw" | "bagger" | "zubehoer";
-  image?: string;
+  images: string[];
 }
 
-export interface FleetCategory {
-  id: string;
-  title: string;
-  description: string;
-}
+const foto = (file: string) => `/images/Schratter-images/${file}`;
 
-export const fleetCategories: FleetCategory[] = [
-  {
-    id: "lkw",
-    title: "LKW",
-    description: "Kipper, Tieflader und Rampenwagen für jeden Transport.",
-  },
-  {
-    id: "bagger",
-    title: "Bagger",
-    description: "Mini-, Mobil- und Kettenbagger für alle Einsätze.",
-  },
-  {
-    id: "zubehoer",
-    title: "Zubehör",
-    description: "Walzen, Dumper und weiteres Equipment.",
-  },
+export const fleetCategories: { id: FleetItem["category"]; title: string; description: string }[] = [
+  { id: "lkw", title: "LKW und Anhänger", description: "Für Schüttgut, Maschinen und Kranarbeiten." },
+  { id: "bagger", title: "Bagger", description: "Mit Rädern oder auf Ketten." },
+  { id: "zubehoer", title: "Verdichten und Verteilen", description: "Für den Unterbau und das Material auf der Baustelle." },
 ];
 
+// Una fila por tipo de máquina, no por foto.
 export const fleetItems: FleetItem[] = [
-  // LKW
-  {
-    id: "rampenwagen",
-    name: "Rampenwagen",
-    capacity: "14to Nutzlast",
-    features: ["Maschinentransport", "Schwertransport"],
-    category: "lkw",
-    image: "/images/Schratter-images/Rampenwagen 14to nutzlast.jpeg",
-  },
-  {
-    id: "kipper-kran-1",
-    name: "Kranwagen",
-    features: ["Ladekran", "Versetzarbeiten", "Materiallieferung"],
-    category: "lkw",
-    image: "/images/Schratter-images/Kranwagen.jpeg",
-  },
   {
     id: "kipper-4achs",
-    name: "4-Achs Kipper",
-    features: ["Große Ladekapazität", "Schüttguttransport"],
+    name: "4-Achs-Kipper",
+    use: "Schüttguttransport",
     category: "lkw",
-    image: "/images/Schratter-images/4Achs kipper.jpeg",
+    images: [foto("4Achs kipper.jpeg")],
+  },
+  {
+    id: "lkw-ladekran",
+    name: "Kipper mit Ladekran",
+    use: "Versetzarbeiten, Material- und Maschinentransport",
+    category: "lkw",
+    images: [foto("Kranwagen.jpeg"), foto("Lkw1.jpeg"), foto("Lkw2.jpeg")],
   },
   {
     id: "tieflader",
     name: "Tieflader",
-    capacity: "23to Nutzlast",
-    features: ["Maschinentransport", "Niedrige Ladehöhe"],
+    value: "23 t Nutzlast",
+    use: "Maschinentransport mit niedriger Ladehöhe",
     category: "lkw",
-    image: "/images/Schratter-images/Tieflader nutzlast 23to.jpeg",
+    images: [foto("Tieflader nutzlast 23to.jpeg"), foto("Lkw3.jpeg")],
+  },
+  {
+    id: "rampenwagen",
+    name: "Rampenwagen",
+    value: "14 t Nutzlast",
+    use: "Maschinentransport",
+    category: "lkw",
+    images: [foto("Rampenwagen 14to nutzlast.jpeg")],
   },
   {
     id: "klein-transporte",
-    name: "Klein Transporte",
-    capacity: "bis 2,8to",
-    features: ["Kleine Transporte", "Flexibel"],
+    name: "Anhänger für Kleintransporte",
+    value: "bis 2,8 t",
+    use: "Minibagger und kleine Lasten",
     category: "lkw",
-    image: "/images/Schratter-images/Klein Transporte bis 2,8to.jpeg",
+    images: [foto("kleintransporte-2-8t.jpeg")],
   },
-  {
-    id: "lkw-1",
-    name: "Kipper mit Kran",
-    features: ["Ladekran", "Maschinentransport"],
-    category: "lkw",
-    image: "/images/Schratter-images/Lkw1.jpeg",
-  },
-  {
-    id: "lkw-2",
-    name: "Kipper mit Kran",
-    features: ["Ladekran", "Wintereinsatz"],
-    category: "lkw",
-    image: "/images/Schratter-images/Lkw2.jpeg",
-  },
-  {
-    id: "lkw-3",
-    name: "Tieflader",
-    features: ["Maschinentransport", "Schwertransport"],
-    category: "lkw",
-    image: "/images/Schratter-images/Lkw3.jpeg",
-  },
-
-  // Bagger
   {
     id: "minibagger-18",
     name: "Minibagger",
-    capacity: "1,8to",
-    features: ["Kleine Baustellen", "Enge Zugänge"],
+    value: "1,8 t",
+    use: "Kleine Baustellen, enge Zugänge",
     category: "bagger",
-    image: "/images/Schratter-images/Minibagger 1,8to.jpeg",
+    images: [foto("minibagger-1-8t.jpeg")],
   },
   {
-    id: "minibagger-6",
+    id: "bagger-6",
     name: "Bagger",
-    capacity: "6to",
-    features: ["Mittlere Arbeiten", "Vielseitig"],
+    value: "6 t",
+    use: "Mittlere Arbeiten",
     category: "bagger",
-    image: "/images/Schratter-images/6to Bagger.jpeg",
+    images: [foto("6to Bagger.jpeg")],
   },
   {
     id: "radbagger",
     name: "Radbagger",
-    capacity: "8,5to",
-    features: ["Straßentauglich", "Flexibel"],
+    value: "8,5 t",
+    use: "Straßentauglich",
     category: "bagger",
-    image: "/images/Schratter-images/8,5to Radbagger.jpeg",
-  },
-  {
-    id: "radbagger-2",
-    name: "Radbagger",
-    features: ["Straßentauglich", "Flexibel"],
-    category: "bagger",
-    image: "/images/Schratter-images/RadBagger.jpeg",
+    images: [foto("radbagger-8-5t.jpeg"), foto("RadBagger.jpeg")],
   },
   {
     id: "kettenbagger",
     name: "Kettenbagger",
-    capacity: "23to",
-    features: ["Schwere Arbeiten", "Hohe Leistung"],
+    value: "23 t",
+    use: "Schwere Arbeiten",
     category: "bagger",
-    image: "/images/Schratter-images/23to Kettenbagger.jpeg",
+    images: [foto("23to Kettenbagger.jpeg")],
   },
-
-  // Zubehör
   {
     id: "walze",
     name: "Walze",
-    features: ["Verdichtung", "Asphaltarbeiten"],
+    use: "Verdichtung, Asphaltarbeiten",
     category: "zubehoer",
-    image: "/images/Schratter-images/Walze.jpeg",
+    images: [foto("Walze.jpeg")],
   },
   {
     id: "dumper",
     name: "Dumper",
-    features: ["Materialtransport", "Geländegängig"],
+    use: "Materialtransport im Gelände",
     category: "zubehoer",
-    image: "/images/Schratter-images/Dumper.jpeg",
+    images: [foto("Dumper.jpeg")],
   },
   {
     id: "ruettelplatte",
     name: "Rüttelplatte",
-    capacity: "100kg inkl. Gummimatte",
-    features: ["Verdichtung", "Pflasterarbeiten"],
+    value: "100 kg",
+    use: "Verdichtung und Pflasterarbeiten, mit Gummimatte",
     category: "zubehoer",
-    image: "/images/Schratter-images/Rüttelplatte 100kg inkl Gummimatte.jpeg",
+    images: [foto("ruettelplatte-100kg.jpeg")],
   },
   {
     id: "stampfer",
     name: "Dieselstampfer",
-    features: ["Verdichtung", "Enge Bereiche"],
+    use: "Verdichtung in engen Bereichen",
     category: "zubehoer",
-    image: "/images/Schratter-images/Dieselstampfer.jpeg",
+    images: [foto("Dieselstampfer.jpeg")],
   },
+];
+
+// Máquinas con modelo 3D, en el orden del selector.
+export const modelMachines: {
+  id: string;
+  model: ModelKey;
+  /** Se muestra si no hay peso ni carga útil confirmados. */
+  label?: string;
+  workLabel: string;
+}[] = [
+  { id: "minibagger-18", model: "minibagger", workLabel: "Graben lassen" },
+  { id: "bagger-6", model: "bagger", workLabel: "Graben lassen" },
+  { id: "radbagger", model: "radbagger", workLabel: "Graben lassen" },
+  { id: "kettenbagger", model: "kettenbagger", workLabel: "Graben lassen" },
+  { id: "kipper-4achs", model: "kipper", label: "Schüttgut", workLabel: "Kippen lassen" },
+  { id: "lkw-ladekran", model: "ladekran", label: "Heben und liefern", workLabel: "Heben lassen" },
+  { id: "tieflader", model: "tieflader", workLabel: "Rampen senken" },
 ];

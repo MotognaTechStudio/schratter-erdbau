@@ -1,486 +1,275 @@
-MASTER DOC — Schratter Erdbau GmbH Website (Design System + Build Spec)
-Nota, la pagina web tiene que poder traducirse, osea la hacemos para 2 idiomas de momento aleman es el predeterminado e ingles.
+# Brandbook y sistema de diseño: Schratter Erdbau GmbH
 
-0. Objetivo del sitio
+Versión 2, diciembre de 2026. Sustituye por completo a la versión 1 (en el historial de git).
 
-Transmitir confianza, robustez, seriedad y capacidad operativa.
+- Versión visual: `docs/brandbook/index.html`
+- Portada de muestra: `docs/brandbook/startseite-entwurf.html`
+- Tokens: `docs/brandbook/tokens.css`
+- Qué falla en la web actual: `docs/ui-review.md`
 
-Convertir visitas en:
+## 1. La idea
 
-Llamadas (mobile-first)
+**La web se ve como los camiones.**
 
-Solicitudes de oferta (form)
+Schratter ya tiene una identidad que la gente de la zona reconoce en la carretera: cabina blanca, nombre en rojo, plástico antracita y una barra roja con «Ihr Partner am Bau». La versión 1 la ignoró y puso encima un estilo genérico de software. La versión 2 no inventa una marca, traslada la que existe.
 
-Candidatos (Jobs)
+Cuando una decisión no esté escrita aquí, la pregunta es: **¿lo rotularían así en un camión?** Un camión lleva el nombre, lo que hace la empresa y el teléfono. No lleva degradados, sombras ni círculos con iconos.
 
-Tono visual: industrial limpio, premium sobrio, no “tech startup”, no “template genérico”.
+### Para quién
 
-1. Brand & Visual System
-   1.1 Colores (usar EXACTAMENTE estos HEX)
+| Quién | Qué busca | Qué debe encontrar |
+|---|---|---|
+| Constructoras y jefes de obra | ¿Tienen la máquina y la capacidad? | Toneladas y tipo de máquina, y el teléfono |
+| Particulares que construyen o reforman | ¿Hacen esto y son de fiar? | Trabajos con foto, empresa familiar desde 1983 |
+| Conductores que buscan trabajo | ¿Qué permisos piden? | Puestos y requisitos sin relleno |
 
-Base
+La acción principal es siempre **llamar**. La segunda es escribir un correo.
 
---bg: #0B0F14 (carbon black, para secciones oscuras opcionales / footer)
+## 2. Logotipo
 
---surface: #111823 (cards sobre oscuro)
+| Pieza | Uso |
+|---|---|
+| Rombo + palabra SCHRATTER en rojo + «ERDBAU GmbH» | Logotipo principal: cabecera, documentos. El rombo va a la izquierda |
+| Rombo con flecha (Transport), solo | Favicon y avatar |
+| Círculo EB (Erdbau) | Solo junto al rombo, en el rótulo completo |
+| Barra roja «Ihr Partner am Bau» | Cierre de página, firma de correo, rótulos |
 
---white: #FFFFFF
+Reglas:
 
---text: #0E1217 (texto principal sobre blanco)
+- No escribir SCHRATTER con una tipografía de la web en lugar del logotipo. La cabecera actual lo hace con Montserrat.
+- Sobre fondo oscuro, rojo o foto, el logotipo va **en una placa blanca**, como en el lateral del Tieflader. Nunca directamente encima.
+- Espacio libre alrededor: como mínimo la altura de la S.
+- Ancho mínimo de la palabra: 120 px en pantalla, 30 mm en impresión.
+- Sin sombras, contornos añadidos ni cambios de color.
 
---muted: #667085 (texto secundario sobre blanco)
+**Pendiente:** en el repositorio solo hay PNG de 349 × 57 px y 100 × 100 px. Hace falta el vector original (preguntar a quien rotula los camiones) o redibujarlo. Hasta entonces, no mostrar la palabra a más de 175 px de ancho ni el rombo a más de 62 px.
 
---border: #E6E8EC (bordes suaves)
+## 3. Color
 
---bg-soft: #F6F7F9 (fondo alternativo para secciones)
+| Nombre | HEX | De dónde sale | Uso |
+|---|---|---|---|
+| Schratter-Rot | `#B8161A` | Logotipo | Barra, botón principal, enlaces |
+| Rot dunkel | `#8C0F13` | | Hover y pressed del rojo |
+| Lack | `#FFFFFF` | Cabina | Fondo principal |
+| Beton | `#E8E9E7` | Suelo de obra | Fondo alternativo |
+| Asphalt | `#575C60` | Parrilla | Texto secundario |
+| Anthrazit | `#2A2D30` | Parachoques | Texto, pie |
+| Linie | `#C9CCCE` | | Líneas; texto secundario sobre antracita |
 
-Brand red (inspirado en el logo, pero controlado)
+### Reglas
 
---brand: #C1121F (rojo principal)
+1. **El rojo es superficie o acción, no adorno.** Hay una barra roja al abrir la portada y otra fina al cerrar cada página. Entre ambas, solo botones y enlaces.
+2. Nada de rosa (`#FCE8EA`) ni otros rojos aclarados.
+3. Nunca texto rojo sobre antracita: el contraste es 2,1:1.
+4. Una sola superficie oscura por página, el pie.
+5. Sin degradados.
 
---brand-dark: #8F0E18 (hover/pressed)
+### Contraste medido (WCAG AA pide 4,5:1)
 
---brand-soft: #FCE8EA (chips/labels suaves)
+| Texto | Fondo | Ratio |
+|---|---|---|
+| Blanco | Rot | 6,6 |
+| Rot | Beton | 5,4 |
+| Asphalt | Blanco | 6,8 |
+| Asphalt | Beton | 5,6 |
+| Anthrazit | Blanco | 13,9 |
+| Linie | Anthrazit | 8,6 |
 
-Accents / Estados
+Errores de formulario: texto en Rot con una frase que diga qué corregir. No depender solo del color.
 
---success: #12B76A
+## 4. Tipografía
 
---warning: #F79009
+**Una sola familia: Archivo** (Google Fonts, variable, licencia abierta). Es una grotesca robusta y cómoda para leer. Siempre en ancho normal, también en los titulares: la versión ensanchada queda reservada al logotipo. Sustituye a Montserrat + Inter.
 
---error: #F04438
+| Estilo | Tamaño (móvil a escritorio) | Peso / ancho | Interlínea |
+|---|---|---|---|
+| Display (H1 de portada) | 30 a 46 px | 700 / 100 % | 1,1 |
+| H1 interior y H2 | 24 a 34 px | 700 / 100 % | 1,1 |
+| H3 | 20 a 24 px | 700 / 100 % | 1,25 |
+| Entradilla | 18 a 20 px | 400 / 100 % | 1,45 |
+| Texto | 17 px | 400 / 100 % | 1,55 |
+| Pequeño | 15 px | 400 / 100 % | 1,5 |
 
---focus: #2E90FA
+Reglas:
 
-Regla de uso
+- Todo alineado a la izquierda. Única excepción: el lema de la barra final, a la derecha.
+- Máximo 65 caracteres por línea.
+- Sin mayúsculas sostenidas en títulos ni etiquetas. Solo el logotipo va en mayúsculas.
+- La cursiva se reserva para «Ihr Partner am Bau», como en el rótulo original.
+- Cifras tabulares en datos técnicos. Unidad correcta: `8,5 t`, con espacio y coma decimal, no `8,5to`.
 
-Rojo solo para: CTAs, links importantes, highlights (máx 10–15% del layout).
+## 5. Espacio y retícula
 
-Mucho blanco/gris claro para look profesional.
+- Contenido hasta 1312 px, 12 columnas, 24 px de separación.
+- Margen lateral fluido de 20 a 64 px; aire entre secciones de 64 a 120 px.
+- Múltiplos de 4 px dentro de los componentes.
+- Radio único: **2 px** en botones, campos y fotos. Las barras no llevan radio.
+- **Sin sombras.** La separación se hace con espacio, cambio de fondo o una línea.
+- Dos secciones seguidas no repiten estructura. Tres rejillas de tarjetas seguidas es el fallo principal de la versión 1.
 
-2. Tipografía (exacta)
-   2.1 Fuente
+## 6. Fotografía
 
-Usar Google Fonts:
+La foto real es lo mejor que tiene Schratter y se muestra **limpia: sin velos, degradados ni texto encima**. El texto va al lado o debajo.
 
-Headings: Montserrat (600–800)
+Una foto sirve si:
 
-Body: Inter (400–600)
+- se reconoce la máquina o el trabajo a primera vista;
+- a ser posible se ve SCHRATTER en el vehículo;
+- hay contexto: monte, casa, obra;
+- el horizonte está recto;
+- mide al menos 1600 px de ancho para cabecera y 1000 px para el resto.
 
-Fallback:
+No sirve si tiene fecha impresa, cubos de basura en primer plano o está girada. Cada foto lleva un pie que dice qué se ve, y un `alt` que lo describe.
 
-system-ui, -apple-system, Segoe UI, Roboto, Arial
+### Asignación
 
-2.2 Escala tipográfica (desktop)
+| Lugar | Foto | Motivo |
+|---|---|---|
+| Cabecera de portada | `Tieflader nutzlast 23to.jpeg` | Transporte y excavadora en una imagen, logotipo visible, montañas, 2048 px |
+| Transport | `schotter-lieferung.jpg` | Tres cabinas rotuladas |
+| Erdbau, Kelleraushub | `Baustelle17.jpeg` | Se ve una obra real con tres máquinas |
+| Außenanlagen | `Baustelle8.jpeg`, recortada | Muro y escalones; cortar la fecha y los cubos |
+| Betrieb | `Family.jpg` | Es el patio con la flota; no describirla como «familia» |
 
-H1: 52px / 60px, weight 800, letter-spacing -0.02em
+Retirar `kipper-transport.jpg` (está girada). Cambiar las fotos de Kelleraushub y Außenanlagen actuales: muestran una miniexcavadora en un jardín y otra sobre un remolque.
 
-H2: 36px / 44px, weight 700, letter-spacing -0.01em
+**Sesión que conviene encargar:** Petra y Manfred Zerner, el equipo, y una obra en marcha. Hoy no hay ningún retrato y es lo que más confianza daría.
 
-H3: 24px / 32px, weight 700
+## 7. Componentes
 
-H4: 18px / 26px, weight 700
+### Cabecera
+Blanca, 80 px (68 en móvil). Logotipo a la izquierda, navegación, y a la derecha el teléfono en un botón rojo. La página actual lleva una línea roja de 3 px y `aria-current="page"`. «Home» va primero, aunque el logotipo también lleve a la portada. En móvil, un botón con la palabra «Menü».
 
-Body L: 18px / 28px, weight 400
+### Barra roja
+El elemento propio de la marca. Va de borde a borde, plana. En portada lleva el H1 y las acciones, justo debajo de la foto. Al final de cada página, fina, lleva el lema. En páginas interiores no se repite arriba: allí el H1 va en antracita sobre blanco.
 
-Body: 16px / 26px, weight 400
+### Botones
+48 px de alto mínimo, peso 700, radio 2 px, sin iconos ni flechas.
 
-Small: 14px / 22px, weight 400
+| Tipo | Aspecto | Uso |
+|---|---|---|
+| Principal | Rojo, texto blanco | Uno por zona |
+| Sobre rojo | Blanco, texto antracita | Acción principal en la barra |
+| Línea | Contorno de 1,5 px | Acción secundaria |
 
-Micro: 12px / 18px, weight 500
+El texto dice lo que ocurre: «Jetzt anrufen», «Anfrage per E-Mail». No usar «Angebot anfordern» si no lleva a un formulario.
 
-2.3 Mobile scaling
+### Lista de servicios
+Dos columnas, **Transport** y **Erdbau**, que son las dos mitades del negocio y del logotipo. Cada una: una foto, un título y filas separadas por líneas. A la derecha de la fila, el dato técnico si existe. Sustituye a las tarjetas oscuras con icono.
 
-H1: 34px / 40px
+### Recorrido de obra en 3D (`Story`)
+El momento principal de la web. Va en la portada, después de la barra roja, y avanza con el scroll: llega el Tieflader y baja la excavadora, excava, carga el Kipper. Solo aparece una vez en toda la web. El texto va arriba, sobre fondo despejado; ninguna máquina lo tapa. Sin WebGL queda el texto.
 
-H2: 28px / 34px
+### Selector de maquinaria en 3D (`MachinePicker`)
+En `/fuhrpark` y en la portada. Siete máquinas en blanco, rojo y antracita, sin marcas de fabricante. Entran rodando, se giran arrastrando o con las flechas y hacen su trabajo al pulsar el botón. Sin figuras humanas ni textos de ayuda sobre la escena. Siempre lleva el botón «Echte Fotos»: el modelo ayuda a elegir, la foto demuestra lo que hay. Sin WebGL se ve la foto.
 
-Body: 16px / 26px
+Los modelos están hechos en código (`src/three/machines.ts`), en metros. Las medidas son aproximadas. Una máquina nueva se añade allí y en `modelMachines` de `src/content/fleet.ts`.
 
-3. Layout, Grid, Spacing
-   3.1 Container
+### Servicios (`ServiceExplorer`)
+Lista grande sobre antracita con una foto al lado. La foto cambia con el servicio señalado; en el móvil, con el que pasa por el centro.
 
-Max width: 1200px
+### Cinta de fotos (`PhotoStrip`)
+De borde a borde, se desliza con el dedo o con los botones. Solo en la portada; no avanza sola.
 
-Side padding:
+### Fuhrpark
+Una fila por máquina distinta, sin duplicados: miniatura ampliable, nombre, para qué sirve y, a la derecha, peso o carga útil.
 
-Mobile: 16px
+### Fotos de obra
+Retícula de 7 + 5 columnas, alternada. Al pulsar se amplía; debe ser un `<button>` y funcionar con teclado. Sin zoom al pasar el ratón.
 
-Tablet: 24px
+### Formulario (si se activa)
+Hoy no existe; hace falta un servicio que envíe el mensaje de verdad.
+Campos de 48 px, etiqueta siempre visible encima, borde Asphalt. Pedir nombre, teléfono o correo, lugar de la obra y mensaje. Si falla, decir qué hacer y mostrar el teléfono.
 
-Desktop: 32px
+### Pie de página
+Antracita y sobrio. Logotipo en placa blanca, y tres columnas a tamaño de texto normal: Kontakt, Adresse, Seiten. Debajo, enlaces legales y redes; al final, la barra fina con el lema. El teléfono no se agranda: ya está en la cabecera, en la barra roja y en la barra fija del móvil.
 
-3.2 Breakpoints
+### Barra de llamada en móvil
+Fija abajo: «Jetzt anrufen» (dos tercios) y «E-Mail» (un tercio).
 
-sm: 640px
+### Iconos
+Por defecto, ninguno. Solo para controles que lo necesitan (cerrar, anterior, siguiente), con `aria-label`.
 
-md: 768px
+### Foco y movimiento
+Foco: contorno de 3 px, antracita sobre claro y blanco sobre oscuro. 
 
-lg: 1024px
+El movimiento imita a las máquinas: avanza, gira, levanta y descarga. No hay bloques que aparecen flotando.
 
-xl: 1280px
+1. **Una entrada por visita:** la barra roja llega desde la izquierda al abrir la portada, menos de 1,2 s.
+2. **El scroll mueve la obra:** solo en el recorrido 3D. Hacia atrás, retrocede.
+3. **Lo demás responde a una acción:** elegir, girar, señalar, deslizar. Botones y enlaces, 150 ms.
+4. Nada se repite en bucle ni avanza solo.
+5. Con `prefers-reduced-motion`, todo queda quieto y completo: escena fija y los tres pasos a la vista.
 
-3.3 Spacing Scale (8pt system)
+## 8. Voz
 
-Usar SOLO: 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96.
+Alemán de Austria, trato de «Sie», frases cortas. Se dice qué se hace, con qué y dónde.
 
-3.4 Corner radius
+| No | Sí |
+|---|---|
+| Ihr verlässlicher Partner in der Obersteiermark | In der Obersteiermark, seit 1983 |
+| Moderne Maschinen für jeden Einsatz | Bagger von 1,8 bis 23 t |
+| Mit frischem Elan und unternehmerischem Weitblick | Seit 2010 führen Petra und Manfred Zerner den Betrieb |
+| Zuverlässigkeit ist unser Markenzeichen | Was ausgemacht ist, das hält |
+| Karriere bei Schratter Erdbau | Wir suchen Fahrer/innen |
 
-Buttons: 12px
+- Palabras vetadas: professionell, modern, kompetent, renommiert, leistungsstark, höchste Qualität.
+- Cada dato aparece una vez por página. Hoy los «40 años» salen cinco veces en Über uns.
+- Ninguna cifra, plazo o garantía que el cliente no haya confirmado.
+- Los textos se guardan en `src/content/`, preparados para la versión en inglés prevista.
 
-Cards: 16px
+## 9. Páginas
 
-Images: 16px
+| Ruta | Estructura |
+|---|---|
+| `/` | Foto, barra roja, recorrido 3D, servicios, selector 3D, cinta de fotos, empresa, empleo |
+| `/leistungen` | H1 e intro, bloque Transport y bloque Erdbau; cada servicio con foto propia, qué incluye y con qué máquina |
+| `/fuhrpark` | H1, selector 3D, tablas por categoría |
+| `/galerie` (menú: Baustellen) | Obras primero, máquinas después; filtros solo si aportan |
+| `/ueber-uns` (menú: Betrieb) | Historia en texto con 1983 y 2010, foto del equipo. Sin cifras repetidas ni tarjetas de valores |
+| `/jobs` | Puestos con requisitos y condiciones; la presentación de la empresa, una sola vez |
+| `/kontakt` | Teléfono (tamaño H3), persona de contacto, correo, dirección y enlace a la ruta en Google Maps. Sin mapa incrustado: así no se envían datos a Google |
+| `/impressum`, `/datenschutz` | Texto a una columna, máximo 65 caracteres |
 
-Inputs: 12px
+Se conservan las URL para no perder posicionamiento; solo cambian los nombres del menú.
 
-3.5 Shadows (muy sutil)
+## 10. Implementación
 
-Card: 0 10px 30px rgba(16, 24, 40, 0.08)
+El proyecto usa **Tailwind v4**, que no lee `tailwind.config.ts` si no se enlaza con `@config`. Por eso los tamaños de la versión 1 nunca se aplicaron.
 
-Hover: 0 18px 40px rgba(16, 24, 40, 0.12)
+- Definir los tokens en `@theme`, dentro de `src/app/globals.css`, y **borrar `tailwind.config.ts`**.
+- **No arreglarlo añadiendo `@config`:** ese archivo redefine `4` como `4px`, y clases como `px-4` pasarían de 16 a 4 px en toda la web.
+- Cargar Archivo con `next/font/google` y el eje `wdth`: `Archivo({ subsets: ["latin"], axes: ["wdth"] })`.
 
-4. UI Components (specs exactas)
-   4.1 Header (sticky)
+```css
+@theme {
+  --color-rot: #B8161A;
+  --color-rot-dunkel: #8C0F13;
+  --color-beton: #E8E9E7;
+  --color-asphalt: #575C60;
+  --color-anthrazit: #2A2D30;
+  --color-linie: #C9CCCE;
 
-Height: 72px desktop, 64px mobile
+  --text-display: clamp(2.125rem, 1.2rem + 3.6vw, 4rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.625rem);
+  --text-h3: clamp(1.25rem, 1.15rem + .4vw, 1.5rem);
+  --text-lead: clamp(1.125rem, 1.08rem + .2vw, 1.25rem);
 
-Left: logo
+  --radius-schratter: 2px;
+}
+```
 
-Center/right: nav links (Leistungen, Fuhrpark, Galerie, Jobs, Kontakt)
+Los nombres de foto, en minúsculas y sin espacios, comas ni «ü»: Next.js no sirve algunas de ellas en producción.
 
-Right: CTA button “Angebot anfordern”
+## 11. Control antes de publicar
 
-Sticky with subtle border bottom --border and background blur (optional).
-
-Mobile:
-
-Hamburger menu
-
-CTA “Anrufen” como botón secundario visible.
-
-4.2 Buttons
-
-Primary
-
-Background: --brand
-
-Text: white
-
-Hover: --brand-dark
-
-Padding: 14px 18px
-
-Radius: 12px
-
-Font: Inter 600, 16px
-
-Secondary
-
-Background: transparent
-
-Border: 1px solid --border
-
-Text: --text
-
-Hover: background --bg-soft
-
-Icon button
-
-44x44 min for touch targets
-
-4.3 Link style
-
-Color: --brand
-
-Hover underline
-
-No “neon blue” default links.
-
-4.4 Cards (Services / Fleet / Jobs)
-
-Background: white
-
-Border: 1px solid --border
-
-Radius: 16px
-
-Padding: 24px desktop, 16px mobile
-
-Header: H4
-
-Body: Small/Body, muted
-
-Hover:
-
-translateY(-2px)
-
-shadow hover
-
-4.5 Forms
-
-Inputs:
-
-Height 48px
-
-Border: 1px solid --border
-
-Focus ring: 2px --focus
-
-Error state: border --error + helper text
-
-Form fields:
-
-Name, Email, Phone, Message
-
-Required: Name + Phone OR Email + Message
-
-4.6 Gallery (lightbox)
-
-Grid:
-
-mobile: 1 col
-
-tablet: 2 col
-
-desktop: 3 col
-
-Lightbox con teclado (ESC) y swipe mobile.
-
-4.7 Footer
-
-Fondo oscuro --bg
-
-Texto: #D0D5DD
-
-Links: #F2F4F7 hover --brand
-
-Columnas: Kontakt, Navigation, Rechtliches, Social
-
-5. Content & Copy Rules (para no sonar “AI”)
-   5.1 Estilo de copy (alemán)
-
-Frases cortas, directas, “austriacas” (no marketing exagerado).
-
-Evitar: “innovativ”, “führend”, “state-of-the-art” si no hay pruebas.
-
-Preferir: “verlässlich”, “termintreu”, “praxisnah”, “aus einer Hand”.
-
-5.2 Estructura de textos
-
-Cada sección: 1 headline + 1 subheadline + bullets.
-
-Bullets con verbos: “Transportieren”, “Liefern”, “Aushub”, “Kranarbeiten”.
-
-6. Site Map (páginas obligatorias)
-
-/ Home
-
-/leistungen (Servicios)
-
-/fuhrpark (Fleet / Maschinenpark)
-
-/galerie (Fotos)
-
-/jobs (Stellenangebote)
-
-/kontakt
-
-/impressum
-
-/datenschutz
-
-7. Page Blueprints (secciones exactas)
-   7.1 Home
-
-Hero (imagen real full-width, overlay leve)
-
-H1: “Transport & Erdbau aus Kapfenberg”
-
-Sub: “Baustellen- und Tieflader-Transporte, Kran- und Baggerarbeiten.”
-
-CTA1: Angebot anfordern
-
-CTA2: Jetzt anrufen
-
-Trust strip (3–4 badges)
-
-“Termintreu”
-
-“Regional in der Obersteiermark”
-
-“Moderner Fuhrpark”
-
-“Schotter & Humus Lieferungen”
-
-Services grid (6–8 cards)
-
-Fuhrpark preview
-
-3 cards + link “Fuhrpark ansehen”
-
-Gallery preview (6 fotos)
-
-CTA band (oscuro)
-
-“Schnell ein Angebot?”
-
-Botón + mini form
-
-Contact summary (tel/email/map mini)
-
-7.2 Leistungen
-
-Hero pequeño + intro
-
-Secciones por servicio (cards o accordion)
-
-CTA al final
-
-Servicios (texto base):
-
-Baustellen-Transporte
-
-Tieflader-Transporte
-
-Kran- & Ladekranarbeiten
-
-Baggerarbeiten
-
-Kelleraushub
-
-Außenanlagen
-
-Schotter- & Humuslieferung
-
-7.3 Fuhrpark
-
-Intro + “Zahlen”
-
-Lista por categorías:
-
-LKW (Kipper, Tieflader, Rampenwagen)
-
-Bagger (Mini/Mobil/Ketten)
-
-Zubehör (Walze, Dumper, Rüttelplatte, Stamper, Anhänger)
-
-Cada item en card con: nombre, capacidad, 1–2 bullets.
-
-Si no hay foto por item, usar icono consistente + 1 foto general por categoría.
-
-7.4 Galerie
-
-Grid + filtros: Transport / Erdbau / Kran / Maschinen
-
-Lightbox
-
-7.5 Jobs
-
-Intro humano + “Jetzt bewerben”
-
-Cards por puesto:
-
-LKW-Fahrer/in mit Ladekran
-
-Bagger-Fahrer/in (si aplica)
-
-Cada card: requisitos + beneficios + CTA “Anrufen” y “E-Mail senden”
-
-Mini form de postulación (nombre, tel, puesto, mensaje)
-
-7.6 Kontakt
-
-Datos grandes:
-
-Tel (click-to-call)
-
-Email
-
-Dirección
-
-Mapa
-
-Formulario “Anfrage”
-
-Horarios (si existen)
-
-8. Interactions (microdetalles)
-
-Hover states en cards y botones (sin animaciones exageradas).
-
-Scroll reveal suave (opcional), duración 220–280ms.
-
-Navbar: highlight de página actual.
-
-Sticky mobile “Call bar” (opcional):
-
-botón llamar + botón oferta
-
-9. Accesibilidad (obligatorio)
-
-Contraste AA (texto gris con buen contraste)
-
-Focus visible en links/inputs/botones
-
-Botones min 44px alto
-
-Imágenes con alt real (no genérico)
-
-Navegación por teclado en menú y lightbox
-
-10. SEO & Performance checklist
-
-Titles únicos por página (DE)
-
-Meta description por página
-
-OpenGraph + Twitter cards
-
-Schema LocalBusiness (nombre, dirección, teléfono)
-
-Imágenes optimizadas (WebP/AVIF) + lazy loading
-
-LCP optimizado: hero con preload si aplica
-
-Sitemap.xml + robots.txt
-
-11. Tech Spec (para Claude, sin improvisar)
-
-Framework: (elige uno)
-
-Next.js (App Router) + Tailwind + TypeScript
-
-o Astro + Tailwind (si todo es estático)
-
-Estructura:
-
-components/ (Header, Footer, Button, Card, Section, GalleryLightbox, ContactForm)
-
-content/ (JSON o TS file para servicios, flota, jobs, fotos)
-
-Contenido debe venir de arrays/objects, no hardcode repetido.
-
-Estilos: Tailwind con tailwind.config extendiendo colores y fonts con variables arriba.
-
-12. Assets (requisitos)
-
-Usar fotos reales de Schratter (ya las tienen).
-
-Si faltan fotos para Fuhrpark: usar 1 foto general por categoría.
-
-Iconos: Lucide/Feather (estilo consistente, stroke 2).
-
-13. “No AI vibe” Rules (importantísimo)
-
-No usar secciones genéricas tipo “We are creative agency”.
-
-No poner frases vacías (“best solutions”, “unmatched quality”).
-
-Mantener copy corto y específico al rubro.
-
-Evitar demasiadas animaciones.
-
-Layout asimétrico suave (no todo centrado).
-
-Usar fotos reales y recortes coherentes, no stock obvio.
+- [ ] El teléfono se ve sin desplazarse, en móvil y escritorio.
+- [ ] Los H1 y H2 tienen el tamaño del apartado 4, medido en el navegador.
+- [ ] No hay desplazamiento horizontal a 360 px.
+- [ ] Ninguna foto lleva velo o texto encima.
+- [ ] El recorrido y el selector 3D funcionan con ratón, dedo y teclado, y hay alternativa sin WebGL.
+- [ ] Nada se mueve en bucle; con movimiento reducido no se pierde contenido.
+- [ ] No hay sombras (salvo dentro de las escenas 3D), degradados, círculos con icono ni flechas en botones.
+- [ ] Rojo solo en barras, botones y enlaces.
+- [ ] Todo funciona con teclado y el foco se ve.
+- [ ] Cada cifra coincide en todas las páginas y está confirmada.

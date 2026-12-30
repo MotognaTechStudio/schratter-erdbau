@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Section from "@/components/Section";
+import PageHeader from "@/components/PageHeader";
 import { company } from "@/content/company";
 
 export const metadata: Metadata = {
@@ -10,28 +10,19 @@ export const metadata: Metadata = {
 export default function ImpressumPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="bg-bg py-12 lg:py-16">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6 lg:px-8">
-          <h1 className="font-heading text-h1-mobile lg:text-h1 text-white">
-            Impressum
-          </h1>
-        </div>
-      </section>
-
-      {/* Content */}
-      <Section>
-        <div className="max-w-3xl">
-          <div className="prose prose-lg">
-            <h2 className="font-heading text-h3 text-text mb-4">
+      <PageHeader title="Impressum" />
+      <section className="rahmen pb-[var(--abschnitt)]">
+        <div>
+          <div className="rechtstext">
+            <h2>
               Angaben gemäß § 5 ECG
             </h2>
 
-            <div className="space-y-6 text-body text-text">
+            <div>
               <div>
-                <p className="font-heading font-bold text-h4 mb-2">
+                <h3>
                   {company.name}
-                </p>
+                </h3>
                 <p>
                   {company.address.street}
                   <br />
@@ -42,12 +33,12 @@ export default function ImpressumPage() {
               </div>
 
               <div>
-                <p className="font-heading font-bold text-h4 mb-2">Kontakt</p>
+                <h3>Kontakt</h3>
                 <p>
                   Telefon:{" "}
                   <a
                     href={`tel:${company.contact.phone.replace(/\s/g, "")}`}
-                    className="text-brand hover:underline"
+                    className="link"
                   >
                     {company.contact.phone}
                   </a>
@@ -55,7 +46,7 @@ export default function ImpressumPage() {
                   E-Mail:{" "}
                   <a
                     href={`mailto:${company.contact.email}`}
-                    className="text-brand hover:underline"
+                    className="link"
                   >
                     {company.contact.email}
                   </a>
@@ -63,23 +54,23 @@ export default function ImpressumPage() {
               </div>
 
               <div>
-                <p className="font-heading font-bold text-h4 mb-2">
+                <h3>
                   Unternehmensgegenstand
-                </p>
+                </h3>
                 <p>{company.legal.trade}</p>
               </div>
 
               <div>
-                <p className="font-heading font-bold text-h4 mb-2">
+                <h3>
                   UID-Nummer
-                </p>
+                </h3>
                 <p>{company.legal.uid}</p>
               </div>
 
               <div>
-                <p className="font-heading font-bold text-h4 mb-2">
+                <h3>
                   Firmenbuchnummer
-                </p>
+                </h3>
                 <p>
                   FN {company.legal.fn}
                   <br />
@@ -88,32 +79,32 @@ export default function ImpressumPage() {
               </div>
 
               <div>
-                <p className="font-heading font-bold text-h4 mb-2">
+                <h3>
                   Gewerbeberechtigung
-                </p>
+                </h3>
                 <p>
                   Gewerbeberechtigung laut WKO: {company.legal.trade}
                 </p>
               </div>
 
               <div>
-                <p className="font-heading font-bold text-h4 mb-2">
+                <h3>
                   Aufsichtsbehörde
-                </p>
+                </h3>
                 <p>Bezirkshauptmannschaft Bruck-Mürzzuschlag</p>
               </div>
 
               <div>
-                <p className="font-heading font-bold text-h4 mb-2">
+                <h3>
                   Berufsrecht
-                </p>
+                </h3>
                 <p>
                   Gewerbeordnung:{" "}
                   <a
                     href="https://www.ris.bka.gv.at"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-brand hover:underline"
+                    className="link"
                   >
                     www.ris.bka.gv.at
                   </a>
@@ -121,9 +112,9 @@ export default function ImpressumPage() {
               </div>
 
               <div>
-                <p className="font-heading font-bold text-h4 mb-2">
+                <h3>
                   Verbraucherstreitbeilegung
-                </p>
+                </h3>
                 <p>
                   Wir sind nicht bereit oder verpflichtet, an
                   Streitbeilegungsverfahren vor einer
@@ -132,9 +123,9 @@ export default function ImpressumPage() {
               </div>
 
               <div>
-                <p className="font-heading font-bold text-h4 mb-2">
+                <h3>
                   Haftung für Inhalte
-                </p>
+                </h3>
                 <p>
                   Als Diensteanbieter sind wir gemäß § 7 Abs.1 ECG für eigene
                   Inhalte auf diesen Seiten nach den allgemeinen Gesetzen
@@ -147,9 +138,9 @@ export default function ImpressumPage() {
               </div>
 
               <div>
-                <p className="font-heading font-bold text-h4 mb-2">
+                <h3>
                   Haftung für Links
-                </p>
+                </h3>
                 <p>
                   Unser Angebot enthält Links zu externen Websites Dritter, auf
                   deren Inhalte wir keinen Einfluss haben. Deshalb können wir
@@ -160,9 +151,9 @@ export default function ImpressumPage() {
               </div>
 
               <div>
-                <p className="font-heading font-bold text-h4 mb-2">
+                <h3>
                   Urheberrecht
-                </p>
+                </h3>
                 <p>
                   Die durch die Seitenbetreiber erstellten Inhalte und Werke auf
                   diesen Seiten unterliegen dem österreichischen Urheberrecht.
@@ -175,7 +166,7 @@ export default function ImpressumPage() {
             </div>
           </div>
         </div>
-      </Section>
+      </section>
     </>
   );
 }
